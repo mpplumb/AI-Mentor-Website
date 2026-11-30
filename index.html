@@ -1330,39 +1330,29 @@ a.val:hover{color:var(--blue-tx)}
 }
 
 /* ================= HONEY BUTTONS ================= */
-/* the hero buttons sitting on the photographs, and the Ask button on the homepage */
-.cine .btn-cream,.ask-form .btn-soft{
-  border-radius:22px;
-  background:linear-gradient(180deg,#F6EBCF 0%,#F2E1B5 18%,#EACF8A 46%,
-    #E6C572 72%,#F0DDAD 90%,#F8EFD8 100%);
-  color:#2B2208;border:1px solid #DBB247;
-  text-shadow:0 1px 0 rgba(255,252,240,.82);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,250,1),
-    inset 0 -4px 8px rgba(72,56,20,.13),
-    0 0 0 1px rgba(229,196,112,.32),
-    0 0 15px 2px rgba(229,196,112,.5),
-    0 0 36px 7px rgba(229,196,112,.3),
-    -2px 2px 3px rgba(10,27,51,.24),
-    -4px 7px 13px -3px rgba(10,27,51,.3),
-    -7px 15px 26px -10px rgba(10,27,51,.44);
+/* hero buttons — edge-lit glass: colourless body, brand light on the rim only */
+.cine .btn-cream{
+  position:relative;border-radius:22px;border:0;
+  color:#fff;background:rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(13px) saturate(1.15);backdrop-filter:blur(13px) saturate(1.15);
+  text-shadow:0 2px 12px rgba(2,12,22,.85);
+  box-shadow:0 0 20px -6px rgba(120,220,230,.5),0 8px 26px -10px rgba(2,12,22,.5);
 }
-.cine .btn-cream:hover,.ask-form .btn-soft:hover{
-  background:linear-gradient(180deg,#FAF4E4 0%,#F6EACB 18%,#EED8A0 46%,
-    #EACE88 72%,#F4E6C3 90%,#FCF8EE 100%);
-  border-color:#C99B27;transform:translateY(-3px);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,252,1),
-    inset 0 -4px 8px rgba(72,56,20,.13),
-    0 0 21px 5px rgba(229,196,112,.68),
-    0 0 50px 11px rgba(229,196,112,.42),
-    -3px 3px 4px rgba(10,27,51,.26),
-    -10px 22px 36px -10px rgba(10,27,51,.5);
+.cine .btn-cream::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;
+  background:linear-gradient(96deg,#7DDCFF,#8CF5C8);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;pointer-events:none;
 }
-.cine .btn-cream:active,.ask-form .btn-soft:active{
-  background:linear-gradient(180deg,#DFB85A 0%,#EBD296 54%,#F7EEDA 100%);
-  transform:translateY(-1px);
-  box-shadow:inset 0 2px 6px rgba(72,56,20,.3),-1px 1px 2px rgba(10,27,51,.22);
+.cine .btn-cream:hover{
+  background:rgba(255,255,255,.15);transform:translateY(-3px);
+  box-shadow:0 0 30px -4px rgba(120,220,230,.74),0 12px 30px -10px rgba(2,12,22,.55);
+}
+.cine .btn-cream:active{
+  background:rgba(255,255,255,.05);transform:translateY(-1px);
+  box-shadow:inset 0 2px 7px rgba(2,12,22,.35),0 0 14px -6px rgba(120,220,230,.5);
 }
 /* form controls use a tighter line box, so the Ask button is pinned to the hero size */
 .ask-form .btn{line-height:1.78}
