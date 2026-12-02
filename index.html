@@ -1182,7 +1182,8 @@ a.row:hover h3{color:var(--blue-tx)}
 .cta h2{color:#fff;font-size:clamp(24px,2.7vw,36px);font-weight:800;max-width:36ch;margin:0 auto}
 .cta p{color:#D4E4F2;margin:16px auto 0;font-size:clamp(15px,1.2vw,17px);max-width:90ch;line-height:1.45}
 .cta .acts{margin-top:28px}
-.cta .btn{font-size:clamp(19px,1.4vw,21.5px);padding:10px 33px;border-radius:19px}
+/* the Send An Inquiry button, a quarter smaller than the rest of the band */
+.cta .btn{font-size:clamp(14.25px,1.05vw,16.1px);padding:7.5px 24.75px;border-radius:14.25px}
 .cta .btn-line{border-color:rgba(255,255,255,.35);color:#fff}
 .cta .btn-line:hover{background:#fff;color:var(--deep)}
 
@@ -1232,12 +1233,19 @@ footer.noline{border-top:0}
 a.val:hover{color:var(--blue-tx)}
 /* click-to-call / click-to-text pair */
 .f-tel{display:inline-flex;flex-direction:column;align-items:center;flex:0 0 auto}
-.tel-acts{display:block;margin-top:7px;font-family:"IBM Plex Mono",monospace;
-  font-size:clamp(10.5px,.88vw,13px);letter-spacing:.2em;text-transform:uppercase;
-  white-space:nowrap;line-height:1}
-.tel-acts a{color:var(--blue-tx);text-decoration:none;font-weight:500}
-.tel-acts a:hover{text-decoration:underline}
-.tel-acts i{font-style:normal;color:var(--body);opacity:.5;padding:0 9px}
+.tel-acts{display:flex;gap:11px;justify-content:center;align-items:center;
+  margin-top:11px;line-height:1}
+.tel-acts a{display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:50%;text-decoration:none;
+  border:1.5px solid var(--blue-tx);color:var(--blue-tx);background:transparent;
+  transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+.tel-acts a svg{width:17px;height:17px;fill:currentColor;display:block}
+.tel-acts a:hover{background:var(--blue-tx);color:#fff;transform:translateY(-2px);
+  box-shadow:0 7px 15px -7px rgba(10,27,51,.5)}
+.tel-acts a:active{transform:translateY(0)}
+/* the number pills on the contact page carry the same two symbols */
+.p-grow span a{display:inline-flex;align-items:center;gap:7px}
+.p-grow span a svg{width:12px;height:12px;fill:currentColor;flex:0 0 auto}
 .f-brand{padding:34px 0 0;display:flex;flex-direction:column;align-items:center}
 .f-ethos{
   font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;
@@ -2015,7 +2023,7 @@ a.val:hover{color:var(--blue-tx)}
         <span class="kick">Direct</span>
         <h2>Fifteen minutes, no pitch deck, no obligation.</h2>
         <p class="sub">You&rsquo;ll leave the call with a clear first move, whether or not you ever hire anyone. Call, email, or send the form below &mdash; all three reach the same person.</p>
-        <div class="p-grow"><span><a href="tel:+15027550254">Call 502-755-0254</a></span><span><a href="sms:+15027550254">Text 502-755-0254</a></span><span><a href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a></span><span>You get Michael, not a queue</span></div>
+        <div class="p-grow"><span><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>502-755-0254</a></span><span><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>502-755-0254</a></span><span><a href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a></span><span>You get Michael, not a queue</span></div>
       </div>
     </div>
   </section>
@@ -2090,7 +2098,7 @@ a.val:hover{color:var(--blue-tx)}
               <span class="val">Michael Plumb</span>
             </div>
             <div class="portrait-cta"><a class="btn btn-fill" href="tel:+15027550254">Direct Line 502-755-0254</a>
-              <span class="tel-acts" style="margin-top:18px"><a href="tel:+15027550254">Call</a><i>&middot;</i><a href="sms:+15027550254">Text</a></span>
+              <span class="tel-acts" style="margin-top:18px"><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg></a><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg></a></span>
             </div>
             <p class="sub calline">Fifteen minutes, no pitch deck, no obligation. You'll leave the call with a clear first move.</p>
             <div class="card-contact">
@@ -2137,7 +2145,7 @@ a.val:hover{color:var(--blue-tx)}
         <a class="val" href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a>
         <span class="f-tel">
           <a class="val" href="tel:+15027550254">502-755-0254</a>
-          <span class="tel-acts"><a href="tel:+15027550254">Call</a><i>&middot;</i><a href="sms:+15027550254">Text</a></span>
+          <span class="tel-acts"><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg></a><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg></a></span>
         </span>
       </div>
       <div class="f-social">
@@ -2158,7 +2166,7 @@ a.val:hover{color:var(--blue-tx)}
         <span>2026 AI Mentor &middot; Michael Plumb</span>
         <span>Built and administered in-house.</span>
       </div>
-      <p class="f-area">Serving Erlanger and Northern Kentucky, Greater Cincinnati, the United States, and clients across the world.</p>
+      <p class="f-area">Located in Erlanger, Kentucky, in the Greater Cincinnati area &mdash; serving the entire world.</p>
     </div>
   </div>
 </footer>
