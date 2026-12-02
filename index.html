@@ -1021,13 +1021,12 @@ a.row:hover h3{color:var(--blue-tx)}
 #inq-form form{max-width:760px;margin:0 auto}
 #inq-owner aside{max-width:1040px;margin:0 auto}
 .ownergrid{
-  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
   gap:66px;align-items:center;
 }
-.ownergrid .portrait{order:-1}
 .card-contact .tel-acts{margin-top:12px}
 .ownergrid .ownerinfo{min-width:0}
-.ownergrid .portrait{margin:0 auto;max-width:360px;width:100%}
+.ownergrid .portrait{margin:0 auto;max-width:470px;width:100%}
 .ownergrid .ownerhead{margin-bottom:26px}
 @media(max-width:860px){
   .ownergrid{grid-template-columns:1fr;gap:30px}
@@ -1417,6 +1416,23 @@ a.val:hover{color:var(--blue-tx)}
   letter-spacing:.14em;color:var(--blue-tx);margin-bottom:9px}
 .p-ed .cols3 b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;color:var(--ink);
   font-size:26px;letter-spacing:-.03em;display:block;line-height:1.16;margin-top:2px}
+/* the three axes lead their definitions */
+#sec-framework .p-list li{font-size:17px}
+#sec-framework .p-list li strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+
+/* work AI Mentor says no to: one column, centred */
+#sec-sayno .p-table th{text-align:center;font-size:17px;font-weight:700;letter-spacing:.12em;
+  color:var(--ink);padding-bottom:18px}
+#sec-sayno .p-table td,#sec-sayno .p-table td:last-child{text-align:center;padding-left:0;
+  white-space:normal;font-size:25px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+#sec-sayno .p-table td .sm{margin-top:8px;font-size:15.5px;font-weight:400;letter-spacing:0}
+
+/* glossary terms lead their definitions */
+#sec-glossary .p-list li{font-size:17px}
+#sec-glossary .p-list li strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+
 /* the framework caption reads at the same weight as the section kicks */
 #sec-framework .p-split .p-vis .p-cap{font-size:24px;letter-spacing:.2em;
   color:var(--blue-tx);margin:0 0 20px}
@@ -1443,12 +1459,14 @@ a.val:hover{color:var(--blue-tx)}
 #sec-reality .p-table th{font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--ink);
   padding-bottom:18px}
 #sec-reality .p-table th:first-child{text-align:center}
-#sec-reality .p-table td:first-child{text-align:center;font-size:18px}
-#sec-reality .p-table td .sm{margin-top:7px}
+#sec-reality .p-table td:first-child{text-align:center;font-size:25px;font-weight:700;
+  letter-spacing:-.015em;line-height:1.3}
+#sec-reality .p-table td .sm{margin-top:8px;font-size:15.5px;font-weight:400;letter-spacing:0}
 #sec-reality .p-yes,#sec-reality .p-no{font-size:24px;padding:10px 26px;letter-spacing:.12em}
 
 /* myths — the numeral sits large and centred above each item */
-#sec-myths .p-gitems .gi .n{display:block;text-align:center;font-size:30px;
+#sec-myths .p-gitems .gi{text-align:center}
+#sec-myths .p-gitems .gi .n{display:block;font-size:30px;
   font-weight:600;letter-spacing:.12em;margin-bottom:6px}
 
 /* 10 glass on mesh */
@@ -1517,7 +1535,7 @@ a.val:hover{color:var(--blue-tx)}
 .p-formcol form{max-width:none;margin-top:66px}
 .p-formcol .btn{margin-top:10px}
 /* the inquiry form: tighter rows, bigger field names, the site's standard button */
-#inq-form .p-split{align-items:start}
+#inq-form .p-split{align-items:center}
 #inq-form .p-formcol form{max-width:none;margin:62px 0 0}
 #inq-form .f-row{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
 @media(max-width:700px){#inq-form .f-row{grid-template-columns:1fr}}
@@ -1526,6 +1544,7 @@ a.val:hover{color:var(--blue-tx)}
 #inq-form .p-formcol .field textarea{min-height:104px}
 #inq-form form .btn,.portrait-cta .btn{font-size:clamp(14.25px,1.05vw,16.1px);
   padding:7.5px 24.75px;border-radius:14.25px}
+#inq-form form .btn{display:flex;width:fit-content;margin:22px auto 0}
 .p-formcol .form-msg{text-align:left}
 .p-soft{background:var(--grey);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 
@@ -1564,6 +1583,10 @@ a.val:hover{color:var(--blue-tx)}
 #sec-principles h2,#inq-intro h2{text-shadow:0 2px 26px rgba(2,10,18,.95),0 1px 7px rgba(2,10,18,.9)}
 #sec-principles .sub,#inq-intro .sub{text-shadow:0 2px 14px rgba(2,10,18,.95)}
 #sec-principles .p-gitems .gi{border-top-color:rgba(255,255,255,.4);text-align:center}
+/* the odd fifth rule sits centred under the two columns */
+#sec-principles .p-gitems .gi:last-child{grid-column:1 / -1;
+  max-width:calc(50% - clamp(9px,1.3vw,17px));margin-left:auto;margin-right:auto;width:100%}
+@media(max-width:860px){#sec-principles .p-gitems .gi:last-child{max-width:none}}
 #sec-principles .p-gitems .gi .n{display:block;font-size:30px;font-weight:600;
   letter-spacing:.12em;margin-bottom:6px}
 #sec-principles .p-gitems .gi h3,#sec-principles .p-gitems .gi p,
@@ -1876,12 +1899,12 @@ a.val:hover{color:var(--blue-tx)}
       <h2>Work AI Mentor will talk you out of.</h2>
       <p class="sub">Turning down the wrong project is cheaper for both of us than delivering it. These come up often enough to list.</p>
       <table class="p-table">
-        <thead><tr><th>What gets proposed</th><th>Answer</th></tr></thead>
+        <thead><tr><th>What gets proposed</th></tr></thead>
         <tbody>
-          <tr><td>Automating a broken process<span class="sm">If the procedure doesn&rsquo;t make sense, automating it produces the wrong answer faster and makes it harder to fix. The process gets straightened out first &mdash; sometimes that&rsquo;s the whole project.</span></td><td><span class="p-no">No</span></td></tr>
-          <tr><td>Buying before scoping<span class="sm">Nobody needs another subscription before anyone has established what problem it solves. Most businesses already own most of what they need and aren&rsquo;t using it.</span></td><td><span class="p-no">No</span></td></tr>
-          <tr><td>Unsupervised high-stakes decisions<span class="sm">Anything where a confident wrong answer causes real harm &mdash; legal, medical, financial filings. Assistance yes, autonomy no, regardless of what the demo showed.</span></td><td><span class="p-no">No</span></td></tr>
-          <tr><td>Projects with no owner<span class="sm">If nobody inside the business will own the result after handover, it will be dead within six months. I&rsquo;d rather find that out in week one than deliver into a vacuum.</span></td><td><span class="p-no">No</span></td></tr>
+          <tr><td>Automating a broken process<span class="sm">If the procedure doesn&rsquo;t make sense, automating it produces the wrong answer faster and makes it harder to fix. The process gets straightened out first &mdash; sometimes that&rsquo;s the whole project.</span></td></tr>
+          <tr><td>Buying before scoping<span class="sm">Nobody needs another subscription before anyone has established what problem it solves. Most businesses already own most of what they need and aren&rsquo;t using it.</span></td></tr>
+          <tr><td>Unsupervised high-stakes decisions<span class="sm">Anything where a confident wrong answer causes real harm &mdash; legal, medical, financial filings. Assistance yes, autonomy no, regardless of what the demo showed.</span></td></tr>
+          <tr><td>Projects with no owner<span class="sm">If nobody inside the business will own the result after handover, it will be dead within six months. I&rsquo;d rather find that out in week one than deliver into a vacuum.</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1914,7 +1937,7 @@ a.val:hover{color:var(--blue-tx)}
         <a href="#/services" data-svc="svc-applications">Turnkey Application Development &amp; Sustainment</a>
         <a href="#/services" data-svc="svc-design">Graphic Design</a>
         <a href="#/services" data-svc="svc-bizdev">Business Development &amp; Advertising</a>
-        <a href="#/services" data-svc="svc-bizdev">Social Media Management</a>
+        <a href="#/services" data-svc="svc-social">Social Media Management</a>
       </div>
     </div>
   </div>
@@ -2010,12 +2033,26 @@ a.val:hover{color:var(--blue-tx)}
     <div class="wrap">
       <div class="p-split flip"><div class="p-vis">
           <p class="p-cap">What it covers</p>
-          <div class="p-panel"><ul class="p-list"><li><div>Positioning and messaging &mdash; what you sell, who it is for, and why they should pick you</div></li><li><div>Paid advertising on search and social, set up, monitored and adjusted against real numbers</div></li><li><div>Local search and Google Business Profile, so you turn up when someone nearby looks</div></li><li><div>Email campaigns, newsletters and follow-up sequences that run without being babysat</div></li><li><div>Social media content, scheduling and the graphics to go with it</div></li><li><div>Sales collateral &mdash; one-pagers, proposals, decks and pricing sheets</div></li><li><div>Plain-language reporting on what each dollar actually brought back</div></li></ul></div>
+          <div class="p-panel"><ul class="p-list"><li><div>Positioning and messaging &mdash; what you sell, who it is for, and why they should pick you</div></li><li><div>Paid advertising on search and social, set up, monitored and adjusted against real numbers</div></li><li><div>Local search and Google Business Profile, so you turn up when someone nearby looks</div></li><li><div>Email campaigns, newsletters and follow-up sequences that run without being babysat</div></li><li><div>Sales collateral &mdash; one-pagers, proposals, decks and pricing sheets</div></li><li><div>Plain-language reporting on what each dollar actually brought back</div></li></ul></div>
         </div><div>
           <span class="kick">07 &mdash; Retainer or per campaign</span>
           <h2>Business development &amp; advertising</h2>
           <p>Getting the phone to ring, and making sure what people find when they look you up is worth finding. Strategy, the materials, the ad spend and the reporting &mdash; run as one thing rather than five vendors who never speak to each other. You keep every account in your own name.</p>
           <p class="price"><strong>Monthly retainer or priced per campaign.</strong> Ad spend is yours, paid directly, never marked up.</p>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="band p-mesh" id="svc-social">
+    <div class="wrap">
+      <div class="p-split"><div>
+          <span class="kick">08 &mdash; Monthly retainer</span>
+          <h2>Social media management</h2>
+          <p>Showing up consistently on the platforms your customers actually use, without it eating your week. The posting calendar, the writing, the graphics, the replies and the numbers &mdash; handled as one job. Every account stays in your name, and you can take it back in an afternoon.</p>
+          <p class="price"><strong>Monthly retainer, agreed in writing before anything starts.</strong> Priced by how many platforms and how often you post. Any paid boosting is your spend, paid directly, never marked up.</p>
+        </div><div class="p-vis">
+          <p class="p-cap">What it covers</p>
+          <div class="p-panel"><ul class="p-list"><li><div>A posting calendar built around what you actually have to say, not filler</div></li><li><div>Written posts and the graphics or short video to go with them</div></li><li><div>Scheduling and publishing across the platforms worth your time &mdash; and honesty about the ones that are not</div></li><li><div>Comments, messages and reviews monitored, with a reply approach agreed up front</div></li><li><div>Profile and bio cleanup so every account says the same thing and links the right place</div></li><li><div>Monthly reporting in plain language: what got seen, what got a response, what to do more of</div></li></ul></div>
         </div></div>
     </div>
   </section>
@@ -2067,7 +2104,7 @@ a.val:hover{color:var(--blue-tx)}
       <div class="p-split">
         <div class="p-formcol">
           <span class="kick">Send an inquiry</span>
-          <h2>Tell me what you&rsquo;re trying to solve.</h2>
+          <h2>Tell us about your problem(s) and/or dream(s).</h2>
 <form id="inqForm" novalidate>
         <div class="f-row">
         <div class="field">
@@ -2101,13 +2138,14 @@ a.val:hover{color:var(--blue-tx)}
             <option>Turnkey application development &amp; sustainment</option>
             <option>Graphic design</option>
             <option>Business development &amp; advertising</option>
+            <option>Social media management</option>
           </select>
         </div>
         <div class="field">
           <label for="f-msg">The problem to solve, or the dream to build</label>
           <textarea id="f-msg" name="message" required></textarea>
         </div>
-        <button class="btn btn-cream" type="submit">Send An Inquiry</button>
+        <button class="btn btn-cream" type="submit">Send Inquiry</button>
         <p class="form-msg" id="inqMsg" hidden></p>
       </form>
         </div>
