@@ -854,7 +854,7 @@ img{max-width:100%;display:block}
 .protect.vbg h2,.protect.vbg .mission{text-shadow:0 2px 26px rgba(2,12,22,.95),0 1px 7px rgba(2,12,22,.9)}
 /* gradient text cannot take a text-shadow without filling in; use a drop-shadow instead */
 .protect.vbg .grad{text-shadow:none;
-  background:linear-gradient(96deg,#BDEEFF 10%,#A6F7CE 90%);
+  background:linear-gradient(96deg,#26A9FC 8%,#00E05A 92%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 12px rgba(2,12,22,.95)) drop-shadow(0 1px 3px rgba(2,12,22,.95))}
 .protect.vbg .sub,.protect.vbg .cols .c h3,.protect.vbg .cols .c p,
@@ -867,11 +867,15 @@ img{max-width:100%;display:block}
   linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.18) 42%,rgba(255,255,255,.46))}
 
 /* services index over crystal */
-.svcband{position:relative;background:#121A22;padding:40px 0 30px}
+.svcband{position:relative;background:#241B36;padding:165px 0 145px}
+.svcband>video.vbgv{filter:saturate(1.55) contrast(1.12) brightness(1.2)}
+/* only enough shade to keep the words legible — the stone stays visible */
 .svcband>.vbgs{background:
-  radial-gradient(74% 68% at 50% 50%,rgba(6,18,30,.62),rgba(6,18,30,.42) 64%,rgba(6,18,30,.58) 100%),
-  linear-gradient(180deg,rgba(6,18,30,.5),rgba(6,18,30,.22) 42%,rgba(6,18,30,.5))}
-.svcband .svcgrid a{color:#fff;text-shadow:0 2px 14px rgba(2,10,18,.9),0 1px 4px rgba(2,10,18,.8)}
+  radial-gradient(76% 70% at 50% 50%,rgba(10,6,24,.26),rgba(10,6,24,.10) 62%,rgba(10,6,24,.22) 100%),
+  linear-gradient(180deg,rgba(10,6,24,.24),rgba(10,6,24,.04) 44%,rgba(10,6,24,.26))}
+.svcband .svcgrid{gap:70px clamp(34px,5vw,90px)}
+.svcband .svcgrid a{color:#fff;
+  text-shadow:0 2px 16px rgba(2,6,16,.98),0 2px 6px rgba(2,6,16,.95),0 0 32px rgba(2,6,16,.8)}
 .svcband .svcgrid a:hover,.svcband .svcgrid a:focus-visible{color:#9FE4FF}
 
 /* strategy principles over the misty oaks, and contact intro over the clip */
@@ -897,7 +901,7 @@ img{max-width:100%;display:block}
   font-size:clamp(25px,3.2vw,46px);line-height:1.18;letter-spacing:-.03em;
   max-width:38ch;margin:20px auto 0;text-wrap:balance;
 }
-.protect .grad{background:linear-gradient(96deg,#9FE4FF 10%,#8CF7BE 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.protect .grad{background:linear-gradient(96deg,#26A9FC 8%,#00E05A 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .protect .sub{color:#D4E4F2;margin:30px auto 0;font-size:18.5px;max-width:94ch}
 .protect .cols{border-top:0;position:relative}
 .protect .cols::before{
@@ -949,7 +953,7 @@ img{max-width:100%;display:block}
 .ownerhead .lbl{font-family:"IBM Plex Mono",monospace;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--body)}
 .ownerhead .val{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:clamp(20px,1.7vw,24px);color:var(--ink);letter-spacing:-.025em}
 .portrait-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:36px 0 28px}
-.portrait-cta .btn{font-size:25.5px;padding:15px 45px}
+
 .band h2{font-size:clamp(30px,4.6vw,60px);font-weight:800;max-width:26ch;margin:0 auto}
 .band .sub{margin:24px auto 0;font-size:18.5px;max-width:94ch}
 .sec-kick{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:28px}
@@ -1017,9 +1021,11 @@ a.row:hover h3{color:var(--blue-tx)}
 #inq-form form{max-width:760px;margin:0 auto}
 #inq-owner aside{max-width:1040px;margin:0 auto}
 .ownergrid{
-  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
   gap:66px;align-items:center;
 }
+.ownergrid .portrait{order:-1}
+.card-contact .tel-acts{margin-top:12px}
 .ownergrid .ownerinfo{min-width:0}
 .ownergrid .portrait{margin:0 auto;max-width:360px;width:100%}
 .ownergrid .ownerhead{margin-bottom:26px}
@@ -1178,10 +1184,10 @@ a.row:hover h3{color:var(--blue-tx)}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:44px}}
 
 /* ================= CTA + FOOTER ================= */
-.cta{background:var(--cta);padding:52px 0;border-top:2px solid var(--line)}
-.cta h2{color:#fff;font-size:clamp(24px,2.7vw,36px);font-weight:800;max-width:36ch;margin:0 auto}
-.cta p{color:#D4E4F2;margin:16px auto 0;font-size:clamp(15px,1.2vw,17px);max-width:90ch;line-height:1.45}
-.cta .acts{margin-top:28px}
+.cta{background:var(--cta);padding:69px 0;border-top:2px solid var(--line)}
+.cta h2{color:#fff;font-size:clamp(32px,3.6vw,48px);font-weight:800;max-width:36ch;margin:0 auto}
+.cta p{color:#D4E4F2;margin:21px auto 0;font-size:clamp(20px,1.6vw,22.6px);max-width:90ch;line-height:1.45}
+.cta .acts{margin-top:37px}
 /* the Send An Inquiry button, a quarter smaller than the rest of the band */
 .cta .btn{font-size:clamp(14.25px,1.05vw,16.1px);padding:7.5px 24.75px;border-radius:14.25px}
 .cta .btn-line{border-color:rgba(255,255,255,.35);color:#fff}
@@ -1410,7 +1416,11 @@ a.val:hover{color:var(--blue-tx)}
 .p-ed .cols3 .n{display:block;font-family:"IBM Plex Mono",monospace;font-size:19px;
   letter-spacing:.14em;color:var(--blue-tx);margin-bottom:9px}
 .p-ed .cols3 b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;color:var(--ink);
-  font-size:17px;letter-spacing:-.025em;display:block;line-height:1.22}
+  font-size:26px;letter-spacing:-.03em;display:block;line-height:1.16;margin-top:2px}
+/* the framework caption reads at the same weight as the section kicks */
+#sec-framework .p-split .p-vis .p-cap{font-size:24px;letter-spacing:.2em;
+  color:var(--blue-tx);margin:0 0 20px}
+@media(max-width:640px){#sec-framework .p-split .p-vis .p-cap{font-size:17px;letter-spacing:.16em}}
 .p-ed .cols3 p{margin:10px 0 0;font-size:15.5px;line-height:1.62}
 
 /* 09 verdict table */
@@ -1428,6 +1438,18 @@ a.val:hover{color:var(--blue-tx)}
   text-transform:uppercase;border-radius:99px;padding:5px 13px;display:inline-block}
 .p-yes{background:#E3F6EB;color:#0A7A3C}
 .p-no{background:#FBE9E6;color:#A33522}
+
+/* reality check table — bigger headers, centred task names, large verdict pills */
+#sec-reality .p-table th{font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--ink);
+  padding-bottom:18px}
+#sec-reality .p-table th:first-child{text-align:center}
+#sec-reality .p-table td:first-child{text-align:center;font-size:18px}
+#sec-reality .p-table td .sm{margin-top:7px}
+#sec-reality .p-yes,#sec-reality .p-no{font-size:24px;padding:10px 26px;letter-spacing:.12em}
+
+/* myths — the numeral sits large and centred above each item */
+#sec-myths .p-gitems .gi .n{display:block;text-align:center;font-size:30px;
+  font-weight:600;letter-spacing:.12em;margin-bottom:6px}
 
 /* 10 glass on mesh */
 .p-mesh{background:
@@ -1492,8 +1514,18 @@ a.val:hover{color:var(--blue-tx)}
 .p-formcol .field input,.p-formcol .field select,.p-formcol .field textarea{
   width:100%;margin:0;text-align:left;text-align-last:left}
 .p-formcol .field textarea{text-align:left}
-.p-formcol form{max-width:none;margin-top:42px}
-.p-formcol .btn{margin-top:4px}
+.p-formcol form{max-width:none;margin-top:66px}
+.p-formcol .btn{margin-top:10px}
+/* the inquiry form: tighter rows, bigger field names, the site's standard button */
+#inq-form .p-split{align-items:start}
+#inq-form .p-formcol form{max-width:none;margin:62px 0 0}
+#inq-form .f-row{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+@media(max-width:700px){#inq-form .f-row{grid-template-columns:1fr}}
+#inq-form .p-formcol .field{gap:9px;margin-bottom:24px}
+#inq-form .p-formcol .field label{font-size:16px;letter-spacing:.12em;color:var(--ink);font-weight:500}
+#inq-form .p-formcol .field textarea{min-height:104px}
+#inq-form form .btn,.portrait-cta .btn{font-size:clamp(14.25px,1.05vw,16.1px);
+  padding:7.5px 24.75px;border-radius:14.25px}
 .p-formcol .form-msg{text-align:left}
 .p-soft{background:var(--grey);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 
@@ -1531,7 +1563,9 @@ a.val:hover{color:var(--blue-tx)}
 #sec-principles .kick,#inq-intro .kick{text-shadow:0 2px 14px rgba(2,10,18,.95)}
 #sec-principles h2,#inq-intro h2{text-shadow:0 2px 26px rgba(2,10,18,.95),0 1px 7px rgba(2,10,18,.9)}
 #sec-principles .sub,#inq-intro .sub{text-shadow:0 2px 14px rgba(2,10,18,.95)}
-#sec-principles .p-gitems .gi{border-top-color:rgba(255,255,255,.4)}
+#sec-principles .p-gitems .gi{border-top-color:rgba(255,255,255,.4);text-align:center}
+#sec-principles .p-gitems .gi .n{display:block;font-size:30px;font-weight:600;
+  letter-spacing:.12em;margin-bottom:6px}
 #sec-principles .p-gitems .gi h3,#sec-principles .p-gitems .gi p,
 #sec-principles .p-gitems .gi .n{text-shadow:0 2px 14px rgba(2,10,18,.95),0 1px 5px rgba(2,10,18,.9)}
 
@@ -2023,7 +2057,7 @@ a.val:hover{color:var(--blue-tx)}
         <span class="kick">Direct</span>
         <h2>Fifteen minutes, no pitch deck, no obligation.</h2>
         <p class="sub">You&rsquo;ll leave the call with a clear first move, whether or not you ever hire anyone. Call, email, or send the form below &mdash; all three reach the same person.</p>
-        <div class="p-grow"><span><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>502-755-0254</a></span><span><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>502-755-0254</a></span><span><a href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a></span><span>You get Michael, not a queue</span></div>
+        <div class="p-grow"><span><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>502-755-0254</a></span><span><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>502-755-0254</a></span><span><a href="mailto:aiconsumerprotection@proton.me" title="Email aiconsumerprotection@proton.me" aria-label="Email aiconsumerprotection@proton.me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2L12 12.3 19.6 7H4.4ZM20 17V8.6l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.6V17h16Z"/></svg>aiconsumerprotection@proton.me</a></span><span>You get Michael, not a queue</span></div>
       </div>
     </div>
   </section>
@@ -2035,6 +2069,7 @@ a.val:hover{color:var(--blue-tx)}
           <span class="kick">Send an inquiry</span>
           <h2>Tell me what you&rsquo;re trying to solve.</h2>
 <form id="inqForm" novalidate>
+        <div class="f-row">
         <div class="field">
           <label for="f-name">Your name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -2043,6 +2078,8 @@ a.val:hover{color:var(--blue-tx)}
           <label for="f-company">Business name (optional)</label>
           <input id="f-company" name="company" type="text" autocomplete="organization">
         </div>
+        </div>
+        <div class="f-row">
         <div class="field">
           <label for="f-email">Email</label>
           <input id="f-email" name="email" type="email" autocomplete="email" required>
@@ -2050,6 +2087,7 @@ a.val:hover{color:var(--blue-tx)}
         <div class="field">
           <label for="f-phone">Phone (optional)</label>
           <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
         </div>
         <div class="field">
           <label for="f-service">What are you interested in?</label>
@@ -2066,10 +2104,10 @@ a.val:hover{color:var(--blue-tx)}
           </select>
         </div>
         <div class="field">
-          <label for="f-msg">What's the problem you're trying to solve or dream you want to bring to fruition?</label>
+          <label for="f-msg">The problem to solve, or the dream to build</label>
           <textarea id="f-msg" name="message" required></textarea>
         </div>
-        <button class="btn btn-fill" type="submit">Send inquiry</button>
+        <button class="btn btn-cream" type="submit">Send An Inquiry</button>
         <p class="form-msg" id="inqMsg" hidden></p>
       </form>
         </div>
@@ -2097,13 +2135,13 @@ a.val:hover{color:var(--blue-tx)}
               <span class="lbl">Owner</span>
               <span class="val">Michael Plumb</span>
             </div>
-            <div class="portrait-cta"><a class="btn btn-fill" href="tel:+15027550254">Direct Line 502-755-0254</a>
+            <div class="portrait-cta"><a class="btn btn-cream" href="tel:+15027550254">Direct Line 502-755-0254</a>
               <span class="tel-acts" style="margin-top:18px"><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg></a><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg></a></span>
             </div>
             <p class="sub calline">Fifteen minutes, no pitch deck, no obligation. You'll leave the call with a clear first move.</p>
             <div class="card-contact">
               <dl>
-                <div class="r"><dt>Direct Email</dt><dd><a href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a></dd></div>
+                <div class="r"><dt>Direct Email</dt><dd><a href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a><span class="tel-acts"><a href="mailto:aiconsumerprotection@proton.me" title="Email aiconsumerprotection@proton.me" aria-label="Email aiconsumerprotection@proton.me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2L12 12.3 19.6 7H4.4ZM20 17V8.6l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.6V17h16Z"/></svg></a></span></dd></div>
               </dl>
             </div>
             <p class="sub" style="font-size:16px">Prefer to just talk it through? Call directly — you'll get me, not a queue.</p>
@@ -2128,7 +2166,7 @@ a.val:hover{color:var(--blue-tx)}
 <section class="cta" id="ctaBand">
   <div class="wrap">
     <h2>Let's find out where you'd actually start.</h2>
-    <p>Bring your most frustrating business bottlenecks and/or the biggest dreams of your life.</p>
+    <p>Bring us your most frustrating business bottlenecks and/or the biggest dreams of your life.</p>
     <div class="acts">
       <a class="btn btn-cream" href="#/contact">Send An Inquiry</a>
     </div>
@@ -2142,7 +2180,10 @@ a.val:hover{color:var(--blue-tx)}
       </div>
       <div class="f-contact">
         <span class="val">Michael Plumb</span>
-        <a class="val" href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a>
+        <span class="f-tel">
+          <a class="val" href="mailto:aiconsumerprotection@proton.me">aiconsumerprotection@proton.me</a>
+          <span class="tel-acts"><a href="mailto:aiconsumerprotection@proton.me" title="Email aiconsumerprotection@proton.me" aria-label="Email aiconsumerprotection@proton.me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2L12 12.3 19.6 7H4.4ZM20 17V8.6l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.6V17h16Z"/></svg></a></span>
+        </span>
         <span class="f-tel">
           <a class="val" href="tel:+15027550254">502-755-0254</a>
           <span class="tel-acts"><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg></a><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg></a></span>
