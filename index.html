@@ -378,6 +378,64 @@
                 }
               ]
             }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cybersecurity and practical protection",
+              "description": "Practical small-business security: password and account hygiene, multi-factor authentication, tested backups, phishing training, access cleanup, vendor review and a written incident plan.",
+              "provider": {
+                "@id": "https://aimentor.help/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Northern Kentucky"
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Greater Cincinnati"
+                },
+                {
+                  "@type": "Country",
+                  "name": "United States"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Worldwide"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Market research and reporting",
+              "description": "Written market research for small businesses: customer and buyer research, competitor analysis, pricing comparison, local demand, surveys and interviews, delivered as a plain-language report.",
+              "provider": {
+                "@id": "https://aimentor.help/#organization"
+              },
+              "areaServed": [
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Northern Kentucky"
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "name": "Greater Cincinnati"
+                },
+                {
+                  "@type": "Country",
+                  "name": "United States"
+                },
+                {
+                  "@type": "Place",
+                  "name": "Worldwide"
+                }
+              ]
+            }
           }
         ]
       },
@@ -1164,37 +1222,57 @@ a.row:hover h3{color:var(--blue-tx)}
 
 /* contact tiles — call, text and email as three equal cards */
 .ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 30px}
-.ctile{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;
-  background:var(--paper);border-radius:16px;padding:20px 10px 18px;color:var(--ink);
-  box-shadow:0 14px 30px -24px rgba(11,29,44,.5);
-  transition:transform .18s ease,box-shadow .18s ease}
-.ctile:hover{transform:translateY(-3px);box-shadow:0 20px 36px -22px rgba(11,29,44,.58)}
+.ctile{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;
+  text-decoration:none;border-radius:16px;padding:20px 10px 18px;border:0;color:#fff;
+  background:rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);
+  text-shadow:0 2px 12px rgba(2,12,22,.85);
+  box-shadow:0 0 18px -8px rgba(120,220,230,.42),0 10px 28px -16px rgba(2,12,22,.5);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.ctile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;
+  background:linear-gradient(96deg,rgba(125,220,255,.85),rgba(140,245,200,.85));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;pointer-events:none}
+.ctile:hover{transform:translateY(-3px);background:rgba(255,255,255,.14);
+  box-shadow:0 0 26px -6px rgba(120,220,230,.66),0 14px 32px -16px rgba(2,12,22,.55)}
 .ctile .csym{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
-  border-radius:50%;border:1.5px solid var(--blue-tx);color:var(--blue-tx);flex:0 0 auto;
-  transition:background .18s ease,color .18s ease}
-.ctile .csym svg{width:17px;height:17px;fill:currentColor;display:block}
-.ctile:hover .csym{background:var(--blue-tx);color:#fff}
+  border-radius:50%;border:1.5px solid rgba(255,255,255,.72);color:#fff;flex:0 0 auto;
+  transition:background .18s ease,color .18s ease,border-color .18s ease}
+.ctile .csym svg{width:17px;height:17px;fill:currentColor;display:block;
+  filter:drop-shadow(0 1px 4px rgba(2,12,22,.6))}
+.ctile:hover .csym{background:#fff;border-color:#fff;color:var(--blue-tx)}
 .ctile .k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--body)}
+  text-transform:uppercase;color:rgba(255,255,255,.82)}
 .ctile .v{font-weight:700;font-size:13.5px;letter-spacing:-.01em;line-height:1.3;
-  overflow-wrap:anywhere;text-align:center}
+  overflow-wrap:anywhere;text-align:center;color:#fff}
 @media(max-width:560px){.ctiles{grid-template-columns:1fr;gap:10px}
   .ctile{flex-direction:row;justify-content:center;gap:12px;padding:13px 14px}}
 
 /* contact page team — four circles, two by two */
 .teamgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:54px clamp(36px,5vw,86px);max-width:980px;margin:46px auto 0;text-align:center}
+  gap:54px clamp(36px,5vw,100px);max-width:1420px;margin:46px auto 0;text-align:center}
 .tmember .tphoto{width:min(200px,44vw);aspect-ratio:1;border-radius:50%;overflow:hidden;
   margin:0 auto 20px;background:transparent;
   box-shadow:0 18px 38px -22px rgba(11,29,44,.55);
-  outline:4px solid #8CF7BE;outline-offset:3px}
+  outline:4px solid #5FE3A0;outline-offset:8px}
 .tmember .tphoto img{width:100%;height:100%;object-fit:cover;display:block}
 .tmember .tname{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;
   font-size:clamp(21px,1.9vw,26px);letter-spacing:-.025em;margin:0 0 6px;color:var(--ink)}
-.tmember .trole{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--blue-tx);margin:0 0 14px;line-height:1.5}
-.tmember .tbio{color:var(--body);font-size:15px;line-height:1.65;margin:0 auto;max-width:46ch}
+.tmember .trole{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--blue-tx);margin:0 0 14px;line-height:1.5}
+.tmember .tbio{color:var(--body);font-size:15.5px;line-height:1.62;margin:0 auto;max-width:62ch}
 @media(max-width:700px){.teamgrid{grid-template-columns:1fr;gap:42px}}
+/* the two newest service sections centre their wording */
+.svc-centered .p-split>div:first-child{text-align:center}
+.svc-centered .p-split>div:first-child .kick{display:block}
+.svc-centered .p-split>div:first-child p{margin-left:auto;margin-right:auto}
+.svc-centered .p-vis .p-cap{text-align:center}
+
+/* the team header reads navy on the pale band */
+#inq-owner .sec-kick .bar{background:#0B1D2C;opacity:.55}
+#inq-owner h2{color:#0B1D2C}
 .card-contact .r{padding:24px 0;border-bottom:2px solid var(--line)}
 .card-contact dt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--body);margin-bottom:5px}
 .card-contact dd{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em;word-break:break-word}
@@ -1442,6 +1520,20 @@ a.val:hover{color:var(--blue-tx)}
   letter-spacing:.14em;color:var(--blue-tx);margin-bottom:9px}
 .p-ed .cols3 b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;color:var(--ink);
   font-size:26px;letter-spacing:-.03em;display:block;line-height:1.16;margin-top:2px}
+/* service lists, the engagement table and the fun-fact numerals all match
+   the glossary and three-axes treatment */
+.p-list li strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px;color:var(--ink)}
+#svc-administration .p-table th{text-align:center;font-size:17px;font-weight:700;
+  letter-spacing:.12em;color:var(--ink);padding-bottom:18px}
+#svc-administration .p-table th:last-child{text-align:right}
+#svc-administration .p-table td:first-child{text-align:center;font-size:25px;font-weight:700;
+  letter-spacing:-.015em;line-height:1.3}
+#svc-administration .p-table td .sm{margin-top:8px;font-size:15.5px;font-weight:400;letter-spacing:0}
+#svc-administration .p-yes,#svc-administration .p-no{font-size:24px;padding:10px 26px;letter-spacing:.12em}
+#sec-facts .cols3 > div{text-align:center}
+#sec-facts .cols3 .n{display:block;font-size:30px;font-weight:600;letter-spacing:.12em;margin-bottom:6px}
+
 /* the three axes lead their definitions */
 #sec-framework .p-list li{font-size:17px}
 #sec-framework .p-list li strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;
@@ -1624,6 +1716,18 @@ a.val:hover{color:var(--blue-tx)}
   linear-gradient(180deg,rgba(3,16,28,.3),rgba(3,16,28,.12) 44%,rgba(3,16,28,.4))}
 #inq-intro .p-grow span{background:rgba(3,16,28,.42);border-color:rgba(255,255,255,.5);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* Cursor spotlight — a soft brand-lit glow that follows the pointer.
+   Screen blending means it brightens the dark cinematic bands and all but
+   disappears over the light paper sections, so it never washes out copy.
+   Off entirely for touch pointers and for reduced-motion preferences. */
+#spotlight{position:fixed;inset:0;z-index:65;pointer-events:none;opacity:0;
+  transition:opacity .5s ease;mix-blend-mode:screen;
+  background:radial-gradient(260px 260px at var(--sx,-999px) var(--sy,-999px),
+    rgba(120,220,255,.14),rgba(90,235,185,.07) 42%,rgba(0,0,0,0) 72%)}
+#spotlight.on{opacity:1}
+@media(hover:none),(pointer:coarse){#spotlight{display:none}}
+@media(prefers-reduced-motion:reduce){#spotlight{display:none}}
 </style>
 </head>
 <body>
@@ -1964,6 +2068,8 @@ a.val:hover{color:var(--blue-tx)}
         <a href="#/services" data-svc="svc-design">Graphic Design</a>
         <a href="#/services" data-svc="svc-bizdev">Business Development &amp; Advertising</a>
         <a href="#/services" data-svc="svc-social">Social Media Management</a>
+        <a href="#/services" data-svc="svc-cyber">Cybersecurity &amp; Practical Protection</a>
+        <a href="#/services" data-svc="svc-research">Market Research &amp; Reporting</a>
       </div>
     </div>
   </div>
@@ -1978,7 +2084,7 @@ a.val:hover{color:var(--blue-tx)}
           <p class="price"><strong>Priced hourly.</strong> Rate quoted on the first call.</p>
         </div><div class="p-vis">
           <p class="p-cap">What it covers</p>
-          <div class="p-panel"><ul class="p-list"><li><div>Tool selection and vendor sanity checks &mdash; what&rsquo;s worth paying for and what you already own</div></li><li><div>Workflow audits scoring your processes on volume, judgment and risk to find the real opportunities</div></li><li><div>Hands-on team training and working sessions with the people who&rsquo;ll actually use it</div></li><li><div>Second opinions on AI work already underway, or already quoted by someone else</div></li><li><div>Policy and review design &mdash; where a human has to stay in the loop and how to make that stick</div></li></ul></div>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Tool selection and vendor checks.</strong> What&rsquo;s worth paying for, and what you already own</div></li><li><div><strong>Workflow audits.</strong> Your processes scored on volume, judgment and risk to find the real opportunities</div></li><li><div><strong>Hands-on team training.</strong> Working sessions with the people who&rsquo;ll actually use it</div></li><li><div><strong>Second opinions.</strong> On AI work already underway, or already quoted by someone else</div></li><li><div><strong>Policy and review design.</strong> Where a human has to stay in the loop, and how to make that stick</div></li></ul></div>
         </div></div>
     </div>
   </section>
@@ -2006,7 +2112,7 @@ a.val:hover{color:var(--blue-tx)}
           <p class="price"><strong>Fixed project fee,</strong> plus an optional monthly care plan.</p>
         </div><div class="p-vis">
           <p class="p-cap">What it covers</p>
-          <div class="p-panel"><ul class="p-list"><li><div>Design and build from scratch, or a rebuild of a site that&rsquo;s aged badly</div></li><li><div>Copywriting, SEO fundamentals, analytics, and contact forms wired up properly</div></li><li><div>Hosting, domains, SSL certificates, and automated backups configured and monitored</div></li><li><div>Ongoing content changes, page additions, and software updates</div></li><li><div>Performance and mobile testing before launch &mdash; not after a customer complains</div></li></ul></div>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Design and build.</strong> From scratch, or a rebuild of a site that&rsquo;s aged badly</div></li><li><div><strong>Copywriting and SEO fundamentals.</strong> Analytics and contact forms wired up properly</div></li><li><div><strong>Hosting, domains and SSL.</strong> Certificates and automated backups configured and monitored</div></li><li><div><strong>Ongoing changes.</strong> Content edits, page additions and software updates</div></li><li><div><strong>Performance and mobile testing.</strong> Before launch, not after a customer complains</div></li></ul></div>
         </div></div>
     </div>
   </section>
@@ -2015,7 +2121,7 @@ a.val:hover{color:var(--blue-tx)}
     <div class="wrap">
       <div class="p-split flip"><div class="p-vis">
           <p class="p-cap">What it covers</p>
-          <div class="p-panel"><ul class="p-list"><li><div>Process mapping and opportunity scoring before a line of code exists</div></li><li><div>Intake and routing, data entry, reporting packs, and follow-up sequences</div></li><li><div>Integrations between the tools you already pay for, rather than new subscriptions</div></li><li><div>Document handling &mdash; invoices, contracts, forms &mdash; read and filed automatically</div></li><li><div>Written runbooks, a named internal owner, and a human review checkpoint where risk is real</div></li></ul></div>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Process mapping.</strong> Opportunity scoring before a line of code exists</div></li><li><div><strong>The work itself.</strong> Intake and routing, data entry, reporting packs and follow-up sequences</div></li><li><div><strong>Integrations.</strong> Between the tools you already pay for, rather than new subscriptions</div></li><li><div><strong>Document handling.</strong> Invoices, contracts and forms read and filed automatically</div></li><li><div><strong>Runbooks and ownership.</strong> Written instructions, a named internal owner, and a human review checkpoint where risk is real</div></li></ul></div>
         </div><div>
           <span class="kick">04 &mdash; Fixed scope per workflow</span>
           <h2>Process &amp; task automations</h2>
@@ -2050,7 +2156,7 @@ a.val:hover{color:var(--blue-tx)}
           <p class="price"><strong>Priced per asset or as a full identity package.</strong> Quoted before any work starts.</p>
         </div><div class="p-vis">
           <p class="p-cap">What it covers</p>
-          <div class="p-panel"><ul class="p-list"><li><div>Logo design &mdash; original marks drawn from scratch, with revision rounds built in</div></li><li><div>Full brand identity &mdash; colors, typefaces, and rules for how the mark is used</div></li><li><div>Business cards, letterhead, signage, flyers, and print-ready artwork</div></li><li><div>Social media graphics, profile art, and templates you can reuse yourself</div></li><li><div>Website and application graphics &mdash; icons, illustrations, and page imagery</div></li><li><div>Every file format you need, and full ownership of the finished artwork</div></li></ul></div>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Logo design.</strong> Original marks drawn from scratch, with revision rounds built in</div></li><li><div><strong>Full brand identity.</strong> Colors, typefaces, and rules for how the mark is used</div></li><li><div><strong>Print and signage.</strong> Business cards, letterhead, flyers and print-ready artwork</div></li><li><div><strong>Social media graphics.</strong> Profile art and templates you can reuse yourself</div></li><li><div><strong>Website and application graphics.</strong> Icons, illustrations and page imagery</div></li><li><div><strong>Files and ownership.</strong> Every format you need, and full ownership of the finished artwork</div></li></ul></div>
         </div></div>
     </div>
   </section>
@@ -2059,7 +2165,7 @@ a.val:hover{color:var(--blue-tx)}
     <div class="wrap">
       <div class="p-split flip"><div class="p-vis">
           <p class="p-cap">What it covers</p>
-          <div class="p-panel"><ul class="p-list"><li><div>Positioning and messaging &mdash; what you sell, who it is for, and why they should pick you</div></li><li><div>Paid advertising on search and social, set up, monitored and adjusted against real numbers</div></li><li><div>Local search and Google Business Profile, so you turn up when someone nearby looks</div></li><li><div>Email campaigns, newsletters and follow-up sequences that run without being babysat</div></li><li><div>Sales collateral &mdash; one-pagers, proposals, decks and pricing sheets</div></li><li><div>Plain-language reporting on what each dollar actually brought back</div></li></ul></div>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Positioning and messaging.</strong> What you sell, who it is for, and why they should pick you</div></li><li><div><strong>Paid advertising.</strong> Search and social, set up, monitored and adjusted against real numbers</div></li><li><div><strong>Local search.</strong> Google Business Profile and the rest, so you turn up when someone nearby looks</div></li><li><div><strong>Email campaigns.</strong> Newsletters and follow-up sequences that run without being babysat</div></li><li><div><strong>Sales collateral.</strong> One-pagers, proposals, decks and pricing sheets</div></li><li><div><strong>Plain-language reporting.</strong> What each dollar actually brought back</div></li></ul></div>
         </div><div>
           <span class="kick">07 &mdash; Retainer or per campaign</span>
           <h2>Business development &amp; advertising</h2>
@@ -2074,11 +2180,41 @@ a.val:hover{color:var(--blue-tx)}
       <div class="p-split"><div>
           <span class="kick">08 &mdash; Monthly retainer</span>
           <h2>Social media management</h2>
-          <p>Showing up consistently on the platforms your customers actually use, without it eating your week. The posting calendar, the writing, the graphics, the replies and the numbers &mdash; handled as one job. Every account stays in your name, and you can take it back in an afternoon.</p>
+          <p>Running your accounts day to day so showing up consistently stops eating your week. The calendar, the scheduling, the monitoring, the replies and the reporting are managed as one job &mdash; and all of the content that fills it is made here too: written posts, graphics, photography and video, static or moving, live or animated. Every account stays in your name, and you can take it back in an afternoon.</p>
           <p class="price"><strong>Monthly retainer, agreed in writing before anything starts.</strong> Priced by how many platforms and how often you post. Any paid boosting is your spend, paid directly, never marked up.</p>
         </div><div class="p-vis">
           <p class="p-cap">What it covers</p>
-          <div class="p-panel"><ul class="p-list"><li><div>A posting calendar built around what you actually have to say, not filler</div></li><li><div>Written posts and the graphics or short video to go with them</div></li><li><div>Scheduling and publishing across the platforms worth your time &mdash; and honesty about the ones that are not</div></li><li><div>Comments, messages and reviews monitored, with a reply approach agreed up front</div></li><li><div>Profile and bio cleanup so every account says the same thing and links the right place</div></li><li><div>Monthly reporting in plain language: what got seen, what got a response, what to do more of</div></li></ul></div>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Day-to-day management.</strong> Your accounts run by someone, not left to whoever remembers</div></li><li><div><strong>A posting calendar.</strong> Built around what you actually have to say, not filler</div></li><li><div><strong>Scheduling and publishing.</strong> Across the platforms worth your time, and honesty about the ones that are not</div></li><li><div><strong>Comments, messages and reviews.</strong> Monitored, with a reply approach agreed up front</div></li><li><div><strong>Profiles kept straight.</strong> Every account says the same thing and links the right place</div></li><li><div><strong>All of the content, made here.</strong> Written posts, graphics, photography and video &mdash; static or moving, live or animated</div></li><li><div><strong>Monthly reporting.</strong> Plain language: what got seen, what got a response, what to do more of</div></li></ul></div>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="band p-mesh svc-centered" id="svc-cyber">
+    <div class="wrap">
+      <div class="p-split"><div>
+          <span class="kick">09 &mdash; Fixed-price review, then optional monthly</span>
+          <h2>Cybersecurity and practical protection</h2>
+          <p>Most small businesses are not broken into by anything clever. They are broken into through a reused password, a staff member who left two years ago and still has a login, or a backup nobody ever tried to restore. This is the work that closes those doors. Charles leads it, and what you get from him is plain language instead of fear, and a short list of what to fix first.</p>
+          <p>We handle the practical protection a working business actually needs. Where a job calls for a regulated audit, a certification or a forensic investigation, we say so up front and point you to the right specialist rather than taking work we should not.</p>
+          <p class="price"><strong>A fixed-price review to start, quoted before anything begins.</strong> Monthly monitoring and training afterward is optional, priced by headcount, and you can stop it any month.</p>
+        </div><div class="p-vis">
+          <p class="p-cap">What it covers</p>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Account and password hygiene.</strong> A password manager your team will actually use, and shared logins retired for good</div></li><li><div><strong>Multi-factor authentication.</strong> Turned on everywhere it matters, with recovery that survives a lost phone</div></li><li><div><strong>Backups that have been restored.</strong> A backup nobody has tested is not a backup</div></li><li><div><strong>Phishing and scam training.</strong> Short, real sessions with your people, built around the scams aimed at your industry</div></li><li><div><strong>Device and access cleanup.</strong> Old staff removed, admin rights trimmed, software kept current</div></li><li><div><strong>Vendor and tool review.</strong> Who holds your data, what they can see, and what happens to you if they are breached</div></li><li><div><strong>A written incident plan.</strong> Who calls whom, in what order, on the worst morning of the year</div></li><li><div><strong>An honest referral when it is right.</strong> Audits, certifications and forensics go to specialists, named up front</div></li></ul></div>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="band p-mesh svc-centered" id="svc-research">
+    <div class="wrap">
+      <div class="p-split"><div>
+          <span class="kick">10 &mdash; Fixed project price, recurring optional</span>
+          <h2>Market research and reporting</h2>
+          <p>Finding out what is actually true about your market before you spend money on it: who is buying, what they search for, who you are up against, what they charge, and where the gap is. Gwenna leads this work, and she reads the landscape before anyone thinks to ask her to.</p>
+          <p>Everything comes back as a written report in plain language, with the sources shown and a short list of what to do next. Not a deck of generalities you could have written yourself.</p>
+          <p class="price"><strong>Priced per project, quoted from the questions you want answered.</strong> A quarterly version of the same report is available if you want to watch something move over time.</p>
+        </div><div class="p-vis">
+          <p class="p-cap">What it covers</p>
+          <div class="p-panel"><ul class="p-list"><li><div><strong>Customer and buyer research.</strong> Who is actually buying, what they search for, and what makes them choose</div></li><li><div><strong>Competitor analysis.</strong> Who you are up against, what they charge, and where they are weak</div></li><li><div><strong>Pricing comparison.</strong> What the market pays, so your number is a decision rather than a guess</div></li><li><div><strong>Local demand and territory.</strong> Where the work is, and whether it is worth the drive</div></li><li><div><strong>AI landscape in your market.</strong> What your competitors are adopting, what is real, and what is hype</div></li><li><div><strong>Surveys and interviews.</strong> Run and summarized, with the raw answers handed over to you</div></li><li><div><strong>A written report.</strong> Plain language, sources shown, and a short list of what to do next</div></li><li><div><strong>Recurring tracking.</strong> The same report quarterly, so you can see what actually moved</div></li></ul></div>
         </div></div>
     </div>
   </section>
@@ -2165,10 +2301,12 @@ a.val:hover{color:var(--blue-tx)}
             <option>Graphic design</option>
             <option>Business development &amp; advertising</option>
             <option>Social media management</option>
+            <option>Cybersecurity &amp; practical protection</option>
+            <option>Market research and reporting</option>
           </select>
         </div>
         <div class="field">
-          <label for="f-msg">The problem to solve, or the dream to build</label>
+          <label for="f-msg">Your problem to solve, or your dream to build</label>
           <textarea id="f-msg" name="message" required></textarea>
         </div>
         <button class="btn btn-cream" type="submit">Send Inquiry</button>
@@ -2199,13 +2337,13 @@ a.val:hover{color:var(--blue-tx)}
           <div class="tphoto"><img src="assets/team-michael.webp" alt="Michael" width="640" height="640" loading="lazy"></div>
           <p class="tname">Michael</p>
           <p class="trole">Owner</p>
-          <p class="tbio">Michael founded AI Mentor with the mission of protecting consumers in this unknown, unpredictable and ever-evolving artificial intelligence universe, as well as to connect people that want to learn and implement AI with teachers and mentors all over the world. One of the core impetuses behind his consumer protection campaign is consumer education. Michael&rsquo;s primary functions are informing and consulting clients against harsh realities of AI along with developing, deploying and administrating websites, web applications and various SaaS programs. He is also keen on trending search engine optimization, for Michael is a business owner advocate, supporter, encourager and consultant, and has multifaceted experiences and expertise that bring a creatively astute perspective to the team&rsquo;s round tables and clients&rsquo; results.</p>
+          <p class="tbio">Michael founded AI Mentor with the mission of protecting consumers in this unknown, unpredictable and ever-evolving artificial intelligence universe, as well as to connect people that want to learn and implement AI with teachers and mentors all over the world. One of the core impetuses behind his consumer protection campaign is consumer education. Michael&rsquo;s primary functions are informing and consulting clients with positive, neutral and negative realities of AI along with developing, deploying and administrating websites, web applications and various SaaS programs. He is also keen on trending search engine optimization, for Michael is a business owner advocate, supporter, encourager and consultant, and has multifaceted experiences and expertise that bring a creatively astute perspective to the team&rsquo;s round tables and clients&rsquo; results.</p>
         </div>
         <div class="tmember">
           <div class="tphoto"><img src="assets/team-charles.webp" alt="Charles" width="640" height="640" loading="lazy"></div>
           <p class="tname">Charles</p>
-          <p class="trole">Chief Cybersecurity Officer</p>
-          <p class="tbio">Charles is our tenacious and adaptable leader in the Cybersecurity realm. He stays informed daily and vocal about new worldwide AI security risks and developments that may affect our clients and consumers. Charles is a natural protector of his people, and is an impactful figure for the team, our clients and the industry. He is a warrior in a war some have deemed the &ldquo;hackpocalypse,&rdquo; and an advocate and a source for zero-trust strategies, implementation and results. What a client gets from Charles is plain language instead of fear, and a short list of what to fix first. At the top of his priorities with family and projects is his ambition to create, fund and operate programs, schools, foundations and grants designed for youth mentorship.</p>
+          <p class="trole">Chief Security Officer</p>
+          <p class="tbio">Charles is our tenacious and adaptable leader in the Cybersecurity realm. He stays informed daily and vocal about new worldwide AI security risks and developments that may affect our clients and consumers. Charles is a natural protector of his people, and is an impactful figure for the team, our clients and the industry. He provides the team and our clients comfort with his forward-looking defenses and tactics. He is a warrior in a war some have deemed the &ldquo;hackpocalypse,&rdquo; and an advocate and a source for zero-trust strategies, implementation and results. What a client gets from Charles is plain language instead of fear, and a short list of what to fix first. At the top of his priorities with family and projects is his ambition to create, fund and operate programs, schools, foundations and grants designed for youth mentorship.</p>
         </div>
         <div class="tmember">
           <div class="tphoto"><img src="assets/team-jessica.webp" alt="Jessica" width="640" height="640" loading="lazy"></div>
@@ -2229,7 +2367,7 @@ a.val:hover{color:var(--blue-tx)}
           <div class="tphoto"><img src="assets/team-amelia.webp" alt="Amelia" width="640" height="640" loading="lazy"></div>
           <p class="tname">Amelia</p>
           <p class="trole">Chief Investments Officer</p>
-          <p class="tbio">Amelia is at the forefront of financial risks, impacts and defenses for our team and our clients. Her sharp perceptions and accurate instincts allow for us all to sleep better knowing that our operations and the operations of our clients are in her caring, capable and consistent hands. Amelia is a mother of 7, and is an impactful advocate for mental health. Her free time and project portfolio range from practical investments such as laundromats to creative projects such as memorabilia including but not limited to clothing lines, all sorts of drinking apparatuses, and home and car stickers and magnets. Amelia remains a cemented signature and staple part of the financial productivity and proactiveness our team practices for our businesses, our clients&rsquo; efficiencies, and results for the world.</p>
+          <p class="tbio">Amelia is at the forefront of financial risks, impacts and defenses for our team and our clients. Her sharp perceptions and accurate instincts allow for us all to sleep better knowing that our operations and the operations of our clients are in her caring, capable and consistent hands. Amelia is a mother of 7, and is an impactful advocate for mental health. Her free time and project portfolio range from practical investments such as laundromats to creative projects such as merchandise and apparel including but not limited to clothing lines, all sorts of drinking apparatuses, and home and car stickers and magnets. Amelia remains a cemented signature and staple part of the financial productivity and proactiveness our team practices for our businesses, our clients&rsquo; efficiencies, and results for the world.</p>
         </div>
       </div>
       <p class="sub" style="font-size:16px;margin-top:48px">Not ready to talk yet? Try the <a href="#/" style="color:var(--blue-tx);font-weight:600">assistant on the homepage</a> &mdash; it will answer most first initial inquiries.</p>
@@ -2297,6 +2435,30 @@ a.val:hover{color:var(--blue-tx)}
 <script>
 (function(){
   "use strict";
+
+
+  /* ---------------- CURSOR SPOTLIGHT ---------------- */
+  (function(){
+    if (!window.matchMedia) return;
+    if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var el = document.createElement("div");
+    el.id = "spotlight";
+    document.body.appendChild(el);
+    var x = 0, y = 0, queued = false;
+    function paint(){
+      queued = false;
+      el.style.setProperty("--sx", x + "px");
+      el.style.setProperty("--sy", y + "px");
+    }
+    window.addEventListener("pointermove", function(e){
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      x = e.clientX; y = e.clientY;
+      if (!el.classList.contains("on")) el.classList.add("on");
+      if (!queued){ queued = true; requestAnimationFrame(paint); }
+    }, { passive: true });
+    document.addEventListener("mouseleave", function(){ el.classList.remove("on"); });
+  })();
 
 
   /* ---------------- SERVICE LINKS FROM THE MARQUEE ---------------- */
