@@ -399,7 +399,7 @@
       "email": "aiconsumerprotection@proton.me",
       "telephone": "+1-502-755-0254",
       "image": "https://aimentor.help/assets/michael.webp",
-      "description": "Michael Plumb is the owner and sole operator of AI Mentor, an AI consulting practice focused on consumer protection and plain-language AI guidance.",
+      "description": "Michael Plumb is the owner of AI Mentor, an AI consulting practice focused on consumer protection and plain-language AI guidance.",
       "knowsAbout": [
         "Artificial intelligence",
         "Business automation",
@@ -1180,6 +1180,21 @@ a.row:hover h3{color:var(--blue-tx)}
   overflow-wrap:anywhere;text-align:center}
 @media(max-width:560px){.ctiles{grid-template-columns:1fr;gap:10px}
   .ctile{flex-direction:row;justify-content:center;gap:12px;padding:13px 14px}}
+
+/* contact page team — four circles, two by two */
+.teamgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:54px clamp(36px,5vw,86px);max-width:980px;margin:46px auto 0;text-align:center}
+.tmember .tphoto{width:min(200px,44vw);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  margin:0 auto 20px;background:transparent;
+  box-shadow:0 18px 38px -22px rgba(11,29,44,.55);
+  outline:4px solid #8CF7BE;outline-offset:3px}
+.tmember .tphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.tmember .tname{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;
+  font-size:clamp(21px,1.9vw,26px);letter-spacing:-.025em;margin:0 0 6px;color:var(--ink)}
+.tmember .trole{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue-tx);margin:0 0 14px;line-height:1.5}
+.tmember .tbio{color:var(--body);font-size:15px;line-height:1.65;margin:0 auto;max-width:46ch}
+@media(max-width:700px){.teamgrid{grid-template-columns:1fr;gap:42px}}
 .card-contact .r{padding:24px 0;border-bottom:2px solid var(--line)}
 .card-contact dt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--body);margin-bottom:5px}
 .card-contact dd{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em;word-break:break-word}
@@ -2105,7 +2120,7 @@ a.val:hover{color:var(--blue-tx)}
         <span class="kick">Direct</span>
         <h2>Fifteen minutes, no pitch deck, no obligation.</h2>
         <p class="sub">You&rsquo;ll leave the call with a clear first move, whether or not you ever hire anyone. Call, email, or send the form below &mdash; all three reach the same person.</p>
-        <div class="p-grow"><span><a href="tel:+15027550254" title="Call 502-755-0254" aria-label="Call 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>502-755-0254</a></span><span><a href="sms:+15027550254" title="Text 502-755-0254" aria-label="Text 502-755-0254"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>502-755-0254</a></span><span><a href="mailto:aiconsumerprotection@proton.me" title="Email aiconsumerprotection@proton.me" aria-label="Email aiconsumerprotection@proton.me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2L12 12.3 19.6 7H4.4ZM20 17V8.6l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.6V17h16Z"/></svg>aiconsumerprotection@proton.me</a></span><span>You get Michael, not a queue</span></div>
+        <div class="ctiles"><a class="ctile" href="tel:+15027550254" aria-label="Call 502-755-0254"><span class="csym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg></span><span class="k">Call</span><span class="v">502-755-0254</span></a><a class="ctile" href="sms:+15027550254" aria-label="Text 502-755-0254"><span class="csym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg></span><span class="k">Text</span><span class="v">502-755-0254</span></a><a class="ctile" href="mailto:aiconsumerprotection@proton.me" aria-label="Email aiconsumerprotection@proton.me"><span class="csym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2L12 12.3 19.6 7H4.4ZM20 17V8.6l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.6V17h16Z"/></svg></span><span class="k">Email</span><span class="v">aiconsumer<wbr>protection<wbr>@proton.me</span></a></div>
       </div>
     </div>
   </section>
@@ -2177,23 +2192,47 @@ a.val:hover{color:var(--blue-tx)}
 
   <section class="band" id="inq-owner">
     <div class="wrap">
-      <aside>
-        <div class="ownergrid">
-          <div class="ownerinfo">
-            <div class="ownerhead">
-              <span class="lbl">Owner</span>
-              <span class="val">Michael Plumb</span>
-            </div>
-            <div class="ctiles"><a class="ctile" href="tel:+15027550254" aria-label="Call 502-755-0254"><span class="csym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg></span><span class="k">Call</span><span class="v">502-755-0254</span></a><a class="ctile" href="sms:+15027550254" aria-label="Text 502-755-0254"><span class="csym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3v3.3c0 .6.7.9 1.2.5l4.6-3.8H20a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4.5 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg></span><span class="k">Text</span><span class="v">502-755-0254</span></a><a class="ctile" href="mailto:aiconsumerprotection@proton.me" aria-label="Email aiconsumerprotection@proton.me"><span class="csym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2L12 12.3 19.6 7H4.4ZM20 17V8.6l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.6V17h16Z"/></svg></span><span class="k">Email</span><span class="v">aiconsumer<wbr>protection<wbr>@proton.me</span></a></div>
-            <p class="sub calline">Fifteen minutes, no pitch deck, no obligation. You'll leave the call with a clear first move.</p>
-            <p class="sub" style="font-size:16px">Prefer to just talk it through? Call directly — you'll get me, not a queue.</p>
-            <p class="sub" style="font-size:16px">Not ready to talk yet? Try the <a href="#/" style="color:var(--blue-tx);font-weight:600">assistant on the homepage</a> — it will answer most first initial inquiries.</p>
-          </div>
-          <figure class="portrait">
-            <img src="assets/michael.webp" alt="Michael Plumb, owner of AI Mentor" width="640" height="953">
-          </figure>
+      <div class="sec-kick"><span class="bar"></span><span class="kick">The team</span><span class="bar"></span></div>
+      <h2>Who you&rsquo;ll actually be working with.</h2>
+      <div class="teamgrid">
+        <div class="tmember">
+          <div class="tphoto"><img src="assets/team-michael.webp" alt="Michael" width="640" height="640" loading="lazy"></div>
+          <p class="tname">Michael</p>
+          <p class="trole">Owner</p>
+          <p class="tbio">Michael founded AI Mentor with the mission of protecting consumers in this unknown, unpredictable and ever-evolving artificial intelligence universe, as well as to connect people that want to learn and implement AI with teachers and mentors all over the world. One of the core impetuses behind his consumer protection campaign is consumer education. Michael&rsquo;s primary functions are informing and consulting clients against harsh realities of AI along with developing, deploying and administrating websites, web applications and various SaaS programs. He is also keen on trending search engine optimization, for Michael is a business owner advocate, supporter, encourager and consultant, and has multifaceted experiences and expertise that bring a creatively astute perspective to the team&rsquo;s round tables and clients&rsquo; results.</p>
         </div>
-      </aside>
+        <div class="tmember">
+          <div class="tphoto"><img src="assets/team-charles.webp" alt="Charles" width="640" height="640" loading="lazy"></div>
+          <p class="tname">Charles</p>
+          <p class="trole">Chief Cybersecurity Officer</p>
+          <p class="tbio">Charles is our tenacious and adaptable leader in the Cybersecurity realm. He stays informed daily and vocal about new worldwide AI security risks and developments that may affect our clients and consumers. Charles is a natural protector of his people, and is an impactful figure for the team, our clients and the industry. He is a warrior in a war some have deemed the &ldquo;hackpocalypse,&rdquo; and an advocate and a source for zero-trust strategies, implementation and results. What a client gets from Charles is plain language instead of fear, and a short list of what to fix first. At the top of his priorities with family and projects is his ambition to create, fund and operate programs, schools, foundations and grants designed for youth mentorship.</p>
+        </div>
+        <div class="tmember">
+          <div class="tphoto"><img src="assets/team-jessica.webp" alt="Jessica" width="640" height="640" loading="lazy"></div>
+          <p class="tname">Jessica</p>
+          <p class="trole">Chief Client Officer</p>
+          <p class="tbio">Jessica is a bold, born and bred native Hoosier of the beautiful state of Indiana. She brings the team and our clients what can&rsquo;t be learned or taught, and some things that can only come from a strong proud Hoosier. Some of Jessica&rsquo;s roles in our network include but are certainly not limited to client communication, client coordination, client confidence campaigns, client project management, client cultivation but most importantly CLIENT CARE! Her kindness, compassion and care continually propel our team and the relationships with our clients forward, and the team remains forever grateful for the opportunity to learn from her how to cautiously but confidently navigate this curvy industry. In Jessica&rsquo;s free time she enjoys being with animals as well as many adventures involving outdoors and nature. She is a pivotal energy for the team and these times.</p>
+        </div>
+        <div class="tmember">
+          <div class="tphoto"><img src="assets/team-gwenna.webp" alt="Gwenna" width="640" height="640" loading="lazy"></div>
+          <p class="tname">Gwenna</p>
+          <p class="trole">Chief Research &amp; Development Officer</p>
+          <p class="tbio">Gwenna sturdily serves as the team&rsquo;s anchor and compass in this unpredictable, turbulent and sometimes scary world. She is certified in trauma practice, and in her free time she funds and manages a program she created that helps buy supplies for children who are being bullied. Her research skills are fierce, and her creative, adaptable nature and angles provide a steady source of strategies and protections designed, developed and implemented not only for our clients and team, but for industry consumers as a whole. She reads the landscape before anyone thinks to ask her to, and brings back what matters rather than what is loudest. Gwenna is usually the one asking the question nobody else thought of. Whether the subject is a new tool, a new threat or a new way of working, Gwenna has usually already read about it, tested it, and formed a view worth hearing.</p>
+        </div>
+        <div class="tmember">
+          <div class="tphoto"><img src="assets/team-adrian.webp" alt="Adrian" width="640" height="640" loading="lazy"></div>
+          <p class="tname">Adrian</p>
+          <p class="trole">Chief Espa&ntilde;ol Officer</p>
+          <p class="tbio">Adrian is the cutting in our cutting-edge component to the team. One of his personal and professional morals is to constantly morph closer to better. He helps the team and our clients stay informed and armed with new technological advances, strategies and tools in this exponentially developing AI realm. The team is proud to have Adrian&rsquo;s Cuban heritage involved and leveraged in order to aid in communication and progress with the Latino community that does not speak English. Adrian has a natural and strong propensity to connect with and teach people of all ages, which is why we remain excited for the opportunity to diversify our client pool and extend client and consumer outreach to every corner of the globe.</p>
+        </div>
+        <div class="tmember">
+          <div class="tphoto"><img src="assets/team-amelia.webp" alt="Amelia" width="640" height="640" loading="lazy"></div>
+          <p class="tname">Amelia</p>
+          <p class="trole">Chief Investments Officer</p>
+          <p class="tbio">Amelia is at the forefront of financial risks, impacts and defenses for our team and our clients. Her sharp perceptions and accurate instincts allow for us all to sleep better knowing that our operations and the operations of our clients are in her caring, capable and consistent hands. Amelia is a mother of 7, and is an impactful advocate for mental health. Her free time and project portfolio range from practical investments such as laundromats to creative projects such as memorabilia including but not limited to clothing lines, all sorts of drinking apparatuses, and home and car stickers and magnets. Amelia remains a cemented signature and staple part of the financial productivity and proactiveness our team practices for our businesses, our clients&rsquo; efficiencies, and results for the world.</p>
+        </div>
+      </div>
+      <p class="sub" style="font-size:16px;margin-top:48px">Not ready to talk yet? Try the <a href="#/" style="color:var(--blue-tx);font-weight:600">assistant on the homepage</a> &mdash; it will answer most first initial inquiries.</p>
     </div>
   </section>
 
