@@ -890,6 +890,7 @@ img{max-width:100%;display:block}
 }
 .svcgrid a{display:block;text-align:center;padding:4px 2px}
 .svcgrid a{color:var(--svc-navy)}
+.nb{white-space:nowrap}
 @media(max-width:640px){
   .svcgrid{grid-template-columns:1fr;gap:18px}
 }
@@ -941,13 +942,16 @@ img{max-width:100%;display:block}
 
 /* services index over crystal */
 .svcband{position:relative;background:#0C2130;padding:165px 0 145px}
-.svcband>video.vbgv{filter:saturate(1.55) contrast(1.12) brightness(1.2)}
-/* only enough shade to keep the words legible — the stone stays visible */
+.svcband>video.vbgv{filter:saturate(1.12) contrast(1.04)}
+/* enough shade to keep the words legible, weighted into the upper right so the
+   sun flare on the Earth's limb cannot wash out the service names */
 .svcband>.vbgs{background:
-  radial-gradient(76% 70% at 50% 50%,rgba(10,6,24,.26),rgba(10,6,24,.10) 62%,rgba(10,6,24,.22) 100%),
-  linear-gradient(180deg,rgba(10,6,24,.24),rgba(10,6,24,.04) 44%,rgba(10,6,24,.26))}
-.svcband .svcgrid{gap:70px clamp(34px,5vw,90px)}
-.svcband .svcgrid a{color:#fff;
+  radial-gradient(44% 48% at 80% 18%,rgba(5,9,18,.66),rgba(5,9,18,.26) 58%,rgba(5,9,18,0) 100%),
+  radial-gradient(78% 72% at 50% 52%,rgba(5,9,18,.30),rgba(5,9,18,.16) 62%,rgba(5,9,18,.32) 100%),
+  linear-gradient(180deg,rgba(5,9,18,.44),rgba(5,9,18,.12) 40%,rgba(5,9,18,.44))}
+.svcband .svcgrid{gap:52px clamp(20px,2.4vw,46px)}
+.svcband .svcgrid a{color:#fff;font-size:clamp(22px,2.9vw,40px);font-weight:900;letter-spacing:-.025em;
+  line-height:1.14;white-space:normal;text-wrap:balance;
   text-shadow:0 2px 16px rgba(2,6,16,.98),0 2px 6px rgba(2,6,16,.95),0 0 32px rgba(2,6,16,.8)}
 .svcband .svcgrid a:hover,.svcband .svcgrid a:focus-visible{color:#9FE4FF}
 
@@ -1616,8 +1620,14 @@ a.val:hover{color:var(--blue-tx)}
   text-transform:uppercase;color:var(--body);text-align:left;padding:0 0 14px;
   border-bottom:2px solid var(--line);font-weight:400}
 .p-table th:last-child{text-align:right}
-.p-table td{padding:17px 0;border-bottom:1px solid var(--hair);color:var(--ink);
+.p-table td{padding:17px 0;border-bottom:0;color:var(--ink);
   text-align:left;line-height:1.5}
+/* every table on the site separates its rows with a short centred navy rule
+   rather than a hairline running the full width of the wording */
+.p-table tr:not(:last-child) td:first-child{position:relative}
+.p-table tr:not(:last-child) td:first-child::after{content:"";position:absolute;
+  left:50%;bottom:0;transform:translateX(-50%);width:340px;max-width:62%;
+  height:2px;border-radius:2px;background:#0B1D2C;opacity:.55}
 .p-table td:last-child{text-align:right;white-space:nowrap;padding-left:18px}
 .p-table td .sm{display:block;color:var(--body);font-size:14.5px;margin-top:4px;font-weight:400}
 .p-yes,.p-no{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;
@@ -1638,11 +1648,7 @@ a.val:hover{color:var(--blue-tx)}
 #sec-reality .p-no{background:rgba(190,54,32,.06);border:1.5px solid rgba(190,54,32,.36);color:#A33522}
 #sec-reality .p-table td:last-child{text-align:center;padding-left:0}
 #sec-reality .p-table th:last-child{text-align:center}
-#sec-reality .p-table td{border-bottom:0}
-#sec-reality .p-table tr:not(:last-child) td:first-child{position:relative}
-#sec-reality .p-table tr:not(:last-child) td:first-child::after{content:"";position:absolute;
-  left:50%;bottom:0;transform:translateX(-50%);width:340px;max-width:62%;height:2px;border-radius:2px;
-  background:#0B1D2C;opacity:.55}
+
 
 /* myths — the numeral sits large and centred above each item */
 #sec-myths .p-gitems .gi{text-align:center}
@@ -1760,7 +1766,13 @@ a.val:hover{color:var(--blue-tx)}
   background:transparent;border:0;box-shadow:none;padding:0;
   -webkit-backdrop-filter:none;backdrop-filter:none}
 #sec-principles .kick,#inq-intro .kick{text-shadow:0 2px 14px rgba(2,10,18,.95)}
-#sec-principles h2,#inq-intro h2{text-shadow:0 2px 26px rgba(2,10,18,.95),0 1px 7px rgba(2,10,18,.9)}
+#inq-intro h2{text-shadow:0 2px 26px rgba(2,10,18,.95),0 1px 7px rgba(2,10,18,.9)}
+/* the five rules carry the brand gradient; drop-shadow, because text-shadow
+   fills gradient-clipped glyphs solid grey */
+#sec-principles h2{text-shadow:none;
+  background:linear-gradient(96deg,#26A9FC 8%,#00E05A 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(2,10,18,.95)) drop-shadow(0 1px 4px rgba(2,10,18,.9))}
 #sec-principles .sub,#inq-intro .sub{text-shadow:0 2px 14px rgba(2,10,18,.95)}
 #sec-principles .p-gitems .gi{border-top-color:rgba(255,255,255,.4);text-align:center}
 /* the odd fifth rule sits centred under the two columns */
@@ -2124,7 +2136,7 @@ a.val:hover{color:var(--blue-tx)}
       <div class="svcgrid">
         <a href="#/services" data-svc="svc-consulting">Consumer &amp; Business Consulting</a>
         <a href="#/services" data-svc="svc-education">Education for All Stages and Ages</a>
-        <a href="#/services" data-svc="svc-websites">Comprehensive A&ndash;Z Website Management</a>
+        <a href="#/services" data-svc="svc-websites">Comprehensive <span class="nb">A&ndash;Z</span> Website Management</a>
         <a href="#/services" data-svc="svc-automation">Process &amp; Task Automations</a>
         <a href="#/services" data-svc="svc-applications">Turnkey Application Development &amp; Sustainment</a>
         <a href="#/services" data-svc="svc-design">Graphic Design</a>
