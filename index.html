@@ -450,7 +450,7 @@
       "@type": "Person",
       "@id": "https://aimentor.help/#michael",
       "name": "Michael Plumb",
-      "jobTitle": "Owner and AI Consultant",
+      "jobTitle": "Owner and Developer",
       "worksFor": {
         "@id": "https://aimentor.help/#organization"
       },
@@ -1054,7 +1054,7 @@ a.row:hover h3{color:var(--blue-tx)}
 @media(max-width:640px){.kick.big{font-size:17px;letter-spacing:.16em}}
 
 /* ---- grey band behind the footer lockup ---- */
-.f-brandband{background:var(--grey);width:100%;padding:12px 0 20px}
+.f-brandband{background:#D1DAE4;width:100%;padding:8px 0 14px}
 .f-brand{background:transparent !important}
 
 /* ---- homepage: shorter dividers between the mission columns ---- */
@@ -1224,18 +1224,18 @@ a.row:hover h3{color:var(--blue-tx)}
 .ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 30px}
 .ctile{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;
   text-decoration:none;border-radius:16px;padding:20px 10px 18px;border:0;color:#fff;
-  background:rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);
-  text-shadow:0 2px 12px rgba(2,12,22,.85);
-  box-shadow:0 0 18px -8px rgba(120,220,230,.42),0 10px 28px -16px rgba(2,12,22,.5);
+  background:rgba(255,255,255,.022);
+  -webkit-backdrop-filter:blur(5px) saturate(1.05);backdrop-filter:blur(5px) saturate(1.05);
+  text-shadow:0 2px 12px rgba(2,12,22,.95),0 1px 4px rgba(2,12,22,.9);
+  box-shadow:0 0 14px -10px rgba(120,220,230,.3),0 10px 28px -20px rgba(2,12,22,.45);
   transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .ctile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;
-  background:linear-gradient(96deg,rgba(125,220,255,.85),rgba(140,245,200,.85));
+  background:linear-gradient(96deg,rgba(125,220,255,.5),rgba(140,245,200,.5));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   mask-composite:exclude;pointer-events:none}
-.ctile:hover{transform:translateY(-3px);background:rgba(255,255,255,.14);
+.ctile:hover{transform:translateY(-3px);background:rgba(255,255,255,.07);
   box-shadow:0 0 26px -6px rgba(120,220,230,.66),0 14px 32px -16px rgba(2,12,22,.55)}
 .ctile .csym{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
   border-radius:50%;border:1.5px solid rgba(255,255,255,.72);color:#fff;flex:0 0 auto;
@@ -1253,7 +1253,7 @@ a.row:hover h3{color:var(--blue-tx)}
 /* contact page team — four circles, two by two */
 .teamgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:54px clamp(36px,5vw,100px);max-width:1420px;margin:46px auto 0;text-align:center}
-.tmember .tphoto{width:min(200px,44vw);aspect-ratio:1;border-radius:50%;overflow:hidden;
+.tmember .tphoto{width:min(360px,72vw);aspect-ratio:1;border-radius:50%;overflow:hidden;
   margin:0 auto 20px;background:transparent;
   box-shadow:0 18px 38px -22px rgba(11,29,44,.55);
   outline:4px solid #5FE3A0;outline-offset:5px}
@@ -1270,9 +1270,37 @@ a.row:hover h3{color:var(--blue-tx)}
 .svc-centered .p-split>div:first-child p{margin-left:auto;margin-right:auto}
 .svc-centered .p-vis .p-cap{text-align:center}
 
-/* the team header reads navy on the pale band */
-#inq-owner .sec-kick .bar{background:#0B1D2C;opacity:.55}
-#inq-owner h2{color:#0B1D2C}
+/* the team band: smoky charcoal with a real starfield, bios on translucent glass */
+#inq-owner{position:relative;background:#0A0D12;overflow:hidden;
+  background-image:url("assets/bg-team.webp");background-size:cover;background-position:center;
+  padding-top:clamp(64px,6vw,96px);padding-bottom:clamp(72px,6.5vw,104px)}
+#inq-owner::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(78% 68% at 50% 46%,rgba(10,13,18,0),rgba(10,13,18,.35) 72%,rgba(10,13,18,.72) 100%),
+  linear-gradient(180deg,rgba(10,13,18,.72),rgba(10,13,18,0) 20%,rgba(10,13,18,0) 80%,rgba(10,13,18,.72))}
+#inq-owner>.wrap{position:relative;z-index:1}
+#inq-owner .sec-kick .bar{background:rgba(255,255,255,.3);opacity:1;max-width:455px}
+#inq-owner .kick{color:#8FE3FF;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#inq-owner h2{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.85),0 4px 28px rgba(0,0,0,.7)}
+#inq-owner .tmember{position:relative;isolation:isolate;
+  background:rgba(255,255,255,.055);border-radius:26px;
+  border:1px solid rgba(255,255,255,.14);padding:34px 28px 32px;
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  box-shadow:0 30px 68px -34px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)}
+#inq-owner .tmember .tphoto{outline:4px solid #FFFFFF;outline-offset:5px;
+  box-shadow:0 0 24px rgba(255,255,255,.52),0 0 62px rgba(165,222,255,.26),
+    0 22px 46px -24px rgba(0,0,0,.95)}
+#inq-owner .tmember .tname{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+#inq-owner .tmember .trole{color:#8FE3FF;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+#inq-owner .tmember .tbio{color:rgba(238,246,252,.9);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#inq-owner .sub{color:rgba(205,222,236,.86);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#inq-owner .sub a{color:#8FE3FF}
+/* a humble spotlight falling on each person from above */
+#inq-owner .tmember::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:50%;top:-10%;width:128%;height:78%;transform:translateX(-50%);
+  background:radial-gradient(48% 52% at 50% 40%,
+    rgba(198,228,255,.13),rgba(198,228,255,.055) 44%,rgba(198,228,255,0) 73%);
+  filter:blur(10px)}
+@media(max-width:700px){#inq-owner .tmember{padding:28px 20px 26px}}
 .card-contact .r{padding:24px 0;border-bottom:2px solid var(--line)}
 .card-contact dt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--body);margin-bottom:5px}
 .card-contact dd{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em;word-break:break-word}
@@ -1327,7 +1355,7 @@ footer.noline{border-top:0}
 .f-contact{
   display:flex;justify-content:space-between;align-items:baseline;flex-wrap:nowrap;
   gap:clamp(16px,2vw,40px);width:91%;margin:0 auto;
-  padding:34px 0 10px;border-top:0;border-bottom:0;text-align:center;
+  padding:20px 0 6px;border-top:0;border-bottom:0;text-align:center;
 }
 .f-contact .lbl{
   display:block;font-family:"IBM Plex Mono",monospace;font-size:clamp(12px,1.1vw,14.5px);letter-spacing:.16em;
@@ -1355,7 +1383,7 @@ a.val:hover{color:var(--blue-tx)}
 /* the number pills on the contact page carry the same two symbols */
 .p-grow span a{display:inline-flex;align-items:center;gap:7px}
 .p-grow span a svg{width:12px;height:12px;fill:currentColor;flex:0 0 auto}
-.f-brand{padding:34px 0 0;display:flex;flex-direction:column;align-items:center}
+.f-brand{padding:20px 0 0;display:flex;flex-direction:column;align-items:center}
 .f-ethos{
   font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;
   font-size:clamp(15px,1.25vw,20px);line-height:1.5;letter-spacing:-.012em;
@@ -1364,14 +1392,14 @@ a.val:hover{color:var(--blue-tx)}
 .f-ethos .g{background:linear-gradient(96deg,#0A6CB4 10%,#0A9E52 90%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:560px){.f-ethos{font-size:15px;margin-top:20px}}
-.f-brand::after{content:"";display:block;width:50%;height:1px;background:var(--hair);margin-top:32px}
+.f-brand::after{content:"";display:block;width:50%;height:1px;background:#93A4B4;margin-top:24px}
 .f-brand img.lockup{width:92px;height:auto;margin:0 auto 8px}
 .f-brand .slogan{
   font-family:"IBM Plex Mono",monospace;font-size:min(3.55vw,50px);letter-spacing:.04em;
   text-transform:uppercase;color:var(--body);line-height:1.15;white-space:nowrap;
 }
 .f-social{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.4vw,40px);
-  padding:30px 0 6px;flex-wrap:nowrap}
+  padding:20px 0 4px;flex-wrap:nowrap}
 .f-social a{display:inline-flex;align-items:center;justify-content:center;
   width:69px;height:69px;border-radius:50%;color:var(--body);
   transition:color .16s ease,transform .18s ease,background .16s ease}
@@ -1381,7 +1409,7 @@ a.val:hover{color:var(--blue-tx)}
 @media(max-width:560px){.f-social{gap:10px}.f-social a{width:40px;height:40px}
   .f-social svg{width:27px;height:27px}}
 .f-botband{background:#0B0D10;width:100%}
-.f-area{margin:0;padding:0 0 26px;color:#6E7A86;font-size:13px;text-align:center;line-height:1.5}
+.f-area{margin:0;padding:0 0 16px;color:#5D6B78;font-size:13px;text-align:center;line-height:1.5}
 .f-bot{padding:26px 0 12px;color:#9AA6B1;display:flex;justify-content:center;gap:10px 30px;flex-wrap:wrap;font-size:15.5px}
 @media(max-width:600px){.f-contact{flex-direction:column;align-items:center;gap:16px}
   .f-contact .val{font-size:min(21px,5vw)}}
@@ -1581,6 +1609,16 @@ a.val:hover{color:var(--blue-tx)}
   letter-spacing:-.015em;line-height:1.3}
 #sec-reality .p-table td .sm{margin-top:8px;font-size:15.5px;font-weight:400;letter-spacing:0}
 #sec-reality .p-yes,#sec-reality .p-no{font-size:24px;padding:10px 26px;letter-spacing:.12em}
+/* translucent verdict pills, and a short navy rule between each row */
+#sec-reality .p-yes{background:rgba(10,150,78,.07);border:1.5px solid rgba(10,150,78,.38);color:#0A7A3C}
+#sec-reality .p-no{background:rgba(190,54,32,.06);border:1.5px solid rgba(190,54,32,.36);color:#A33522}
+#sec-reality .p-table td:last-child{text-align:center;padding-left:0}
+#sec-reality .p-table th:last-child{text-align:center}
+#sec-reality .p-table td{border-bottom:0}
+#sec-reality .p-table tr:not(:last-child) td:first-child{position:relative}
+#sec-reality .p-table tr:not(:last-child) td:first-child::after{content:"";position:absolute;
+  left:50%;bottom:0;transform:translateX(-50%);width:340px;max-width:62%;height:2px;border-radius:2px;
+  background:#0B1D2C;opacity:.55}
 
 /* myths — the numeral sits large and centred above each item */
 #sec-myths .p-gitems .gi{text-align:center}
@@ -2189,7 +2227,7 @@ a.val:hover{color:var(--blue-tx)}
     </div>
   </section>
 
-  <section class="band p-mesh svc-centered" id="svc-cyber">
+  <section class="band p-green svc-centered" id="svc-cyber">
     <div class="wrap">
       <div class="p-split"><div>
           <span class="kick">09 &mdash; Fixed-price review, then optional monthly</span>
@@ -2204,7 +2242,7 @@ a.val:hover{color:var(--blue-tx)}
     </div>
   </section>
 
-  <section class="band p-mesh svc-centered" id="svc-research">
+  <section class="band p-blue svc-centered" id="svc-research">
     <div class="wrap">
       <div class="p-split"><div>
           <span class="kick">10 &mdash; Fixed project price, recurring optional</span>
@@ -2334,43 +2372,42 @@ a.val:hover{color:var(--blue-tx)}
       <h2>Who you&rsquo;ll actually be working with.</h2>
       <div class="teamgrid">
         <div class="tmember">
-          <div class="tphoto"><img src="assets/team-michael.webp" alt="Michael" width="640" height="640" loading="lazy"></div>
+          <div class="tphoto"><img src="assets/team-michael.webp" alt="Michael" width="900" height="900" loading="lazy"></div>
           <p class="tname">Michael</p>
-          <p class="trole">Owner</p>
+          <p class="trole">Owner &amp; Developer</p>
           <p class="tbio">Michael founded AI Mentor with the mission of protecting consumers in this unknown, unpredictable and ever-evolving artificial intelligence universe, as well as to connect people that want to learn and implement AI with teachers and mentors all over the world. One of the core impetuses behind his consumer protection campaign is consumer education. Michael&rsquo;s primary functions are informing and consulting clients with positive, neutral and negative realities of AI along with developing, deploying and administrating websites, web applications and various SaaS programs. He is also keen on trending search engine optimization, for Michael is a business owner advocate, supporter, encourager and consultant, and has multifaceted experiences and expertise that bring a creatively astute perspective to the team&rsquo;s round tables and clients&rsquo; results.</p>
         </div>
         <div class="tmember">
-          <div class="tphoto"><img src="assets/team-charles.webp" alt="Charles" width="640" height="640" loading="lazy"></div>
+          <div class="tphoto"><img src="assets/team-charles.webp" alt="Charles" width="900" height="900" loading="lazy"></div>
           <p class="tname">Charles</p>
           <p class="trole">Chief Security Officer</p>
           <p class="tbio">Charles is our tenacious and adaptable leader in the Cybersecurity realm. He stays informed daily and vocal about new worldwide AI security risks and developments that may affect our clients and consumers. Charles is a natural protector of his people, and is an impactful figure for the team, our clients and the industry. He provides the team and our clients comfort with his forward-looking defenses and tactics. He is a warrior in a war some have deemed the &ldquo;hackpocalypse,&rdquo; and an advocate and a source for zero-trust strategies, implementation and results. What a client gets from Charles is plain language instead of fear, and a short list of what to fix first. At the top of his priorities with family and projects is his ambition to create, fund and operate programs, schools, foundations and grants designed for youth mentorship.</p>
         </div>
         <div class="tmember">
-          <div class="tphoto"><img src="assets/team-jessica.webp" alt="Jessica" width="640" height="640" loading="lazy"></div>
+          <div class="tphoto"><img src="assets/team-jessica.webp" alt="Jessica" width="900" height="900" loading="lazy"></div>
           <p class="tname">Jessica</p>
           <p class="trole">Chief Client Officer</p>
           <p class="tbio">Jessica is a bold, born and bred native Hoosier of the beautiful state of Indiana. She brings the team and our clients what can&rsquo;t be learned or taught, and some things that can only come from a strong proud Hoosier. Some of Jessica&rsquo;s roles in our network include but are certainly not limited to client communication, client coordination, client confidence campaigns, client project management, client cultivation but most importantly CLIENT CARE! Her kindness, compassion and care continually propel our team and the relationships with our clients forward, and the team remains forever grateful for the opportunity to learn from her how to cautiously but confidently navigate this curvy industry. In Jessica&rsquo;s free time she enjoys being with animals as well as many adventures involving outdoors and nature. She is a pivotal energy for the team and these times.</p>
         </div>
         <div class="tmember">
-          <div class="tphoto"><img src="assets/team-gwenna.webp" alt="Gwenna" width="640" height="640" loading="lazy"></div>
+          <div class="tphoto"><img src="assets/team-gwenna.webp" alt="Gwenna" width="900" height="900" loading="lazy"></div>
           <p class="tname">Gwenna</p>
           <p class="trole">Chief Research &amp; Development Officer</p>
           <p class="tbio">Gwenna sturdily serves as the team&rsquo;s anchor and compass in this unpredictable, turbulent and sometimes scary world. She is certified in trauma practice, and in her free time she funds and manages a program she created that helps buy supplies for children who are being bullied. Her research skills are fierce, and her creative, adaptable nature and angles provide a steady source of strategies and protections designed, developed and implemented not only for our clients and team, but for industry consumers as a whole. She reads the landscape before anyone thinks to ask her to, and brings back what matters rather than what is loudest. Gwenna is usually the one asking the question nobody else thought of. Whether the subject is a new tool, a new threat or a new way of working, Gwenna has usually already read about it, tested it, and formed a view worth hearing.</p>
         </div>
         <div class="tmember">
-          <div class="tphoto"><img src="assets/team-adrian.webp" alt="Adrian" width="640" height="640" loading="lazy"></div>
+          <div class="tphoto"><img src="assets/team-adrian.webp" alt="Adrian" width="900" height="900" loading="lazy"></div>
           <p class="tname">Adrian</p>
           <p class="trole">Chief Espa&ntilde;ol Officer</p>
           <p class="tbio">Adrian is the cutting in our cutting-edge component to the team. One of his personal and professional morals is to constantly morph closer to better. He helps the team and our clients stay informed and armed with new technological advances, strategies and tools in this exponentially developing AI realm. The team is proud to have Adrian&rsquo;s Cuban heritage involved and leveraged in order to aid in communication and progress with the Latino community that does not speak English. Adrian has a natural and strong propensity to connect with and teach people of all ages. Adrian meets every person at whatever level they walk in at, and he has a way of making the question somebody was embarrassed to ask feel like the smartest one in the room. This is why we remain excited for the opportunity to diversify our client pool and extend client and consumer outreach to every corner of the globe.</p>
         </div>
         <div class="tmember">
-          <div class="tphoto"><img src="assets/team-amelia.webp" alt="Amelia" width="640" height="640" loading="lazy"></div>
+          <div class="tphoto"><img src="assets/team-amelia.webp" alt="Amelia" width="900" height="900" loading="lazy"></div>
           <p class="tname">Amelia</p>
           <p class="trole">Chief Investment Officer</p>
           <p class="tbio">Amelia is at the forefront of financial risks, impacts and defenses for our team and our clients. Her sharp perceptions and accurate instincts allow for us all to sleep better knowing that our operations and the operations of our clients are in her caring, capable and consistent hands. Amelia is a mother of 7, and is an impactful advocate for mental health. Her free time and project portfolio range from practical investments such as laundromats to creative projects such as merchandise and apparel including but not limited to clothing lines, all sorts of drinking apparatuses, and home and car stickers and magnets. Amelia remains a cemented signature and staple part of the financial productivity and proactiveness our team practices for our businesses, our clients&rsquo; efficiencies, and results for the world.</p>
         </div>
       </div>
-      <p class="sub" style="font-size:16px;margin-top:48px">Not ready to talk yet? Try the <a href="#/" style="color:var(--blue-tx);font-weight:600">assistant on the homepage</a> &mdash; it will answer most first initial inquiries.</p>
     </div>
   </section>
 
