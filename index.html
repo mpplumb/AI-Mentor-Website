@@ -519,8 +519,12 @@
   --nav-h:63px;
   --max:1760px;
 }
+/* Automatic dark mode is off: the site has no theme switch, so the only way
+   it ever fired was the visitor's OS setting, which flipped the brand palette
+   to colours that were never approved. The dark palette below now applies only
+   if data-theme="dark" is set deliberately. */
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+  :root[data-theme="dark"]{
     --paper:#071018; --alt:#0D1A25; --deep:#040A10;
     --ink:#EAF4FB; --body:#93A9BC; --line:#2B4155; --hair:#17293A;
     --blue:#4FC3FF; --green:#3BEE85; --blue-tx:#6FCBFF; --green-tx:#4DE98E;
@@ -755,12 +759,23 @@ img{max-width:100%;display:block}
 }
 .nav ul a:hover::after,.nav ul a:focus-visible::after,.nav ul a.on::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.nav ul a::after{animation:none}}
+/* phones: every page name is on screen at once, wrapping onto a second row
+   rather than scrolling sideways out of view */
 @media(max-width:760px){
-  :root{--nav-h:64px}
-  .nav .wrap{padding-left:0;padding-right:0;justify-content:flex-start}
-  .nav ul{gap:0;overflow-x:auto;flex-wrap:nowrap;width:100%;justify-content:flex-start;max-width:none}
+  :root{--nav-h:92px}
+  .nav .wrap{padding-left:10px;padding-right:10px;justify-content:center}
+  .nav ul{gap:0 2px;overflow-x:visible;flex-wrap:wrap;width:100%;
+    justify-content:center;max-width:none}
   .nav ul li{flex:0 0 auto}
-  .nav ul a{white-space:nowrap;font-size:17px;padding:17px 15px 17px}
+  .nav ul a,.nav.past ul a{white-space:nowrap;
+    font-size:clamp(13px,3.6vw,17px);padding:11px 9px;letter-spacing:0}
+  .nav.past ul a{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 4px #fff)
+    drop-shadow(0 0 2px rgba(255,255,255,.95))}
+  .nav ul a::after{left:7px;right:7px}
+}
+@media(max-width:380px){
+  :root{--nav-h:86px}
+  .nav ul a,.nav.past ul a{font-size:12.5px;padding:10px 7px}
 }
 
 /* brand lockup at top of the first section */
@@ -1055,6 +1070,15 @@ a.row:hover h3{color:var(--blue-tx)}
 
 /* ---- grey band behind the footer lockup ---- */
 .f-brandband{background:#D1DAE4;width:100%;padding:8px 0 14px}
+/* the footer band is a fixed light grey, so its type is pinned dark and can
+   never inherit a light colour from a palette change */
+.f-brandband .f-brand .slogan,.f-brandband .f-ethos{color:#3E566B}
+.f-brandband .f-contact .lbl{color:#4A5E70}
+.f-brandband .f-contact .val{color:#0B1D2C}
+.f-brandband .f-contact .val a{color:#0B1D2C}
+.f-brandband .f-social a{color:#3E566B}
+.f-brandband .f-social a:hover{color:#0A6CB4}
+.f-brandband .csym,.f-brandband .f-contact .sym{border-color:#0A6CB4;color:#0A6CB4}
 .f-brand{background:transparent !important}
 
 /* ---- homepage: shorter dividers between the mission columns ---- */
