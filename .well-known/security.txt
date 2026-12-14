@@ -1,0 +1,4 @@
+Contact: mailto:aiconsumerprotection@proton.me
+Expires: 2027-12-14T23:59:59Z
+Preferred-Languages: en
+Canonical: https://aimentor.help/.well-known/security.txt
